@@ -228,6 +228,7 @@
     <Compile Include="Systems\UI\Patches\ButtonPrompts.cs" />
     <Compile Include="Systems\UI\Patches\GamePointerP.cs" />
     <Compile Include="Systems\UI\Patches\IntroVideoP.cs" />
+    <Compile Include="Systems\UI\Patches\LateCanvasP.cs" />
     <Compile Include="Input\InputMap.cs" />
     <Compile Include="Input\InputVars.cs" />
     <Compile Include="Input\LeftHandedBindings.cs" />

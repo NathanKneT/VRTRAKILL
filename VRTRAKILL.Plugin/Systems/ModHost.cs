@@ -54,6 +54,8 @@ namespace Plugin.Systems
             if (Vars.Config == null) return;
             try { PlaceEyesWithoutCameraController(); }
             catch (System.Exception e) { LogStepError("Eye placement fallback", e); }
+            try { UI.Patches.LateCanvasP.ConvertPending(); }
+            catch (System.Exception e) { LogStepError("Late canvas conversion", e); }
             try { Feedback.LowHealth.Tick(); }
             catch (System.Exception e) { LogStepError("Low health warning", e); }
             try { Feedback.ParryWarning.Tick(); }
