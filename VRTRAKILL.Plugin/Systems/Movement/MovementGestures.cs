@@ -25,6 +25,11 @@ namespace Plugin.Systems.Movement
         private static bool Slamming; private static float SlamPressedAt, LandedAt;
         private static bool Crouching;
         private static int Logged;
+        // Highest head height held on the ground for a second since the last calibration, so a hop or a tracking spike does not count.
+        // The level start calibration can catch the player bent over (or looking at the floor), which read as seated
+        // and turned crouch slide off for the whole level; standing up straight once now turns it back on.
+        private static float HeldLow, HeldFor, PeakHead = float.NaN, PeakFor = float.NaN;
+        private static bool LoggedSeated;
 
         public static void Tick()
         {
@@ -69,7 +74,7 @@ namespace Plugin.Systems.Movement
             if (OnGround && LandedAt < 0f) LandedAt = Now;
             // the game refuses a slam close to the ground or right after another one: let go at once, or the key held
             // into the landing would start a slide nobody asked for
-            if (Now - SlamPressedAt > .1f && LandedAt < 0f && !NM.gc.heavyFall) { Slamming = false; return; }
+            if (Now - SlamPressedAt > .1f && LandedAt < 0f && (NM.gc == null || !NM.gc.heavyFall)) { Slamming = false; return; }
             // held after landing while the fists stay low: the power slam grows with the hold, up to 1 s
             if (LandedAt >= 0f && (!(LeftLow || RightLow) || Now - LandedAt > 1f)) Slamming = false;
         }
@@ -94,9 +99,15 @@ namespace Plugin.Systems.Movement
         // ---- Slide by crouching ----
         private static void Crouch(Prefs.NewConfig._Gestures G, Vector3 Head, bool OnGround)
         {
-            float Standing = TestStandingHeight ?? VRCamera.Patches.CameraConverterP.StandingHeadHeight;
-            // off when not standing: no calibration yet, or a seated player (head under 1.3 m at calibration)
-            if (!G.CrouchSlide || float.IsNaN(Standing) || Standing < 1.3f) { Crouching = false; return; }
+            float Calibrated = TestStandingHeight ?? VRCamera.Patches.CameraConverterP.StandingHeadHeight;
+            if (!G.CrouchSlide || float.IsNaN(Calibrated)) { Crouching = false; return; }
+            float Standing = StandingHeight(Calibrated, Head, OnGround);
+            // off when not standing: a seated player (head under 1.3 m)
+            if (Standing < 1.3f)
+            {
+                if (!LoggedSeated) { LoggedSeated = true; Vars.Log.LogInfo($"Crouch slide is off: the head is {Standing:0.00} m above the tracking floor, which reads as seated (it turns on above 1.30 m)."); }
+                Crouching = false; return;
+            }
             float Depth = Mathf.Clamp(G.CrouchDepth, .15f, .8f);
             if (!Crouching)
             {
@@ -108,6 +119,23 @@ namespace Plugin.Systems.Movement
                 }
             }
             else if (Head.y > Standing - Depth + .1f) Crouching = false; // 10 cm of hysteresis: no flicker at the edge
+        }
+
+        // The calibrated height, raised to the lowest head height of any second spent on the ground at least 5 cm above it.
+        // Only ever raised: crouching lowers the head, it must not lower the standing height. Reset at each new calibration.
+        private static float StandingHeight(float Calibrated, Vector3 Head, bool OnGround)
+        {
+            if (TestStandingHeight.HasValue) return Calibrated;
+            if (!Calibrated.Equals(PeakFor)) { PeakFor = Calibrated; PeakHead = Calibrated; HeldFor = 0f; LoggedSeated = false; }
+            if (!OnGround || Head.y <= PeakHead + .05f) { HeldFor = 0f; return PeakHead; }
+            HeldLow = HeldFor > 0f ? Mathf.Min(HeldLow, Head.y) : Head.y;
+            HeldFor += Time.unscaledDeltaTime;
+            if (HeldFor >= 1f)
+            {
+                if (PeakHead < 1.3f && HeldLow >= 1.3f) Vars.Log.LogInfo($"Crouch slide: standing height raised to {HeldLow:0.00} m (calibrated at {Calibrated:0.00} m).");
+                PeakHead = HeldLow; HeldFor = 0f;
+            }
+            return PeakHead;
         }
 
         private static void Release()
