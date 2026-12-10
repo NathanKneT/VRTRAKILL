@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.5
+
+- The view no longer freezes in another mod's menu (#1). Configgy pauses the game by turning off the game's camera script, and the mod moved the eyes from that script, so the picture stuck to your face while your hands still moved. While a pause has that script off, the mod now moves the view with your head itself. The log also keeps a few errors from each part of the mod, instead of a few in total.
+
 ## 2.0.4
 
 - Mirrors in the headset, two fixes (#2). The game draws a mirror by flipping the picture of a camera reflected in it, which is only right for a camera that looks through the middle of its picture, like a monitor's. A headset eye does not: each eye sees further to the outside than toward the nose. So each eye's reflection landed to the side, the two eyes in opposite directions, and portals seen in a mirror could lose their picture. The mirrored side of the view now takes each eye's own field of view into account. And a mirror seen by the right eye only (at the right edge of the view) could leave the game's "drawing a mirror" flag on while the left eye drew the rest of the level. Nothing changes outside mirrors. "Mirror fix for VR eyes" in the config (on by default, config version 25) turns both off.
