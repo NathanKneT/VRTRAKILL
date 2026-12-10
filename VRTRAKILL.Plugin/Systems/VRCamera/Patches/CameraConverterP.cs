@@ -500,18 +500,22 @@ namespace Plugin.Systems.VRCamera.Patches
         [HarmonyPatch(typeof(NewMovement), nameof(NewMovement.OnTravel))]
         static void TravelBefore() => CameraConverterP.TravelFrame = Time.frameCount;
         // Once the body is through, the head's glide starts from where the portal carried it. The eyes were placed before the
-        // travel this frame and only moved with the body, while the right eye's view is taken after this
-        // (PortalPatch.LateUpdateRight): they are placed again, so that eye does not show the whole turn for one frame. A
-        // travel the game refused (false: a wall right behind the exit) leaves the body where it was: no easing then.
+        // travel this frame and only moved with the body, while both eyes' views are taken after this
+        // (PortalPatch.LateUpdateRight): they are placed again, with smooth gravity or without, so neither eye shows the
+        // spot behind the entry portal (black or the wall behind it) for one frame. A travel the game refused (false: a wall
+        // right behind the exit) leaves the body where it was: no easing then.
         [HarmonyPostfix]
         [HarmonyPatch(typeof(NewMovement), nameof(NewMovement.OnTravel))]
         static void TravelAfter(bool? __result)
         {
             CameraConverterP.TravelFrame = -1;
-            if (!CameraConverterP.HeadAfterTravel.HasValue) return;
             CameraController cc = Vars.Registered<CameraController>();
-            if (__result != true || cc == null || cc.transform.parent == null) { CameraConverterP.StopGravityEase(); return; }
-            CameraConverterP.ResolveTravel(cc);
+            if (CameraConverterP.HeadAfterTravel.HasValue)
+            {
+                if (__result != true || cc == null || cc.transform.parent == null) { CameraConverterP.StopGravityEase(); return; }
+                CameraConverterP.ResolveTravel(cc);
+            }
+            else if (__result != true || cc == null || cc.transform.parent == null) return;
             if (CameraConverterP.EyesPlacedFrame == Time.frameCount && cc == CameraController.Instance && !cc.platformerCamera)
                 CameraConverterP.HandleRotationsAndPositions(cc);
         }

@@ -4,6 +4,7 @@
 
 - The view no longer freezes in another mod's menu (#1). Configgy pauses the game by turning off the game's camera script, and the mod moved the eyes from that script, so the picture stuck to your face while your hands still moved. While a pause has that script off, the mod now moves the view with your head itself. The log also keeps a few errors from each part of the mod, instead of a few in total.
 - Movement gestures that stopped for no clear reason (#1). Crouch slide compares your head with your standing height, measured when a level starts; if your head was low at that moment (bent over, looking at the floor), it read you as seated and crouch slide stayed off for the whole level. Standing straight for a second now sets the height again, and the log says when crouch slide is off and why. A rare error during a fist slam could also stop every gesture until the game restarted.
+- No black frame in the left eye when going through a portal (#4). On the frame you went through, the left eye was still drawn from where you stood before, just behind the entry portal. Both eyes now take their view after the move.
 
 ## 2.0.4
 

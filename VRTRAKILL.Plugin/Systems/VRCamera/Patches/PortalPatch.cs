@@ -91,7 +91,7 @@ namespace Plugin.Systems.VRCamera.Patches
             if (__instance == leftEyePP) __instance.mainCam = CameraConverterP.leftEye;
             else if (__instance == rightEyePP) __instance.mainCam = CameraConverterP.rightEye;
         }
-        // Sets the left eye post-processing and stereo matrices before the portal manager updates.
+        // Sets the left eye post-processing and projection before the portal manager updates (its portal renderer reads them).
         [HarmonyPrefix]
         [HarmonyPatch(typeof(PortalManagerV2), nameof(PortalManagerV2.LateUpdate))]
         static void LateUpdateLeft(PortalManagerV2 __instance)
@@ -103,16 +103,18 @@ namespace Plugin.Systems.VRCamera.Patches
 
             __instance.mainCamera = CameraConverterP.leftEye;
             if (__instance.mainCamera)
-            {
-                __instance.mainCamera.SetStereoViewMatrix(Camera.StereoscopicEye.Left, __instance.mainCamera.worldToCameraMatrix);
                 __instance.mainCamera.projectionMatrix = __instance.mainCamera.GetStereoProjectionMatrix(Camera.StereoscopicEye.Left);
-            }
         }
-        // Sets the right eye post-processing and stereo matrices and sets up its portal renderer after the portal manager updates.
+        // Sets both eyes' view matrices, the right eye's post-processing and projection, and sets up its portal renderer
+        // after the portal manager updates. The left eye's view was frozen before the update: when the manager moved the
+        // player through a portal, the left eye drew from its spot before the travel (behind the entry portal, often black)
+        // for one frame, with the portal data of after it.
         [HarmonyPostfix]
         [HarmonyPatch(typeof(PortalManagerV2), nameof(PortalManagerV2.LateUpdate))]
         static void LateUpdateRight(PortalManagerV2 __instance)
         {
+            Camera left = CameraConverterP.leftEye;
+            if (left) left.SetStereoViewMatrix(Camera.StereoscopicEye.Left, left.worldToCameraMatrix);
             if (rightEyePP == null || rightEyeRender == null || leftEyePP == null) return;
             PostProcessV2_Handler.Instance = rightEyePP;
             rightEyeRender.pph = rightEyePP;
