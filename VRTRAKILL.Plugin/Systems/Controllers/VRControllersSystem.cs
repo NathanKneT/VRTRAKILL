@@ -58,11 +58,13 @@ namespace Plugin.Systems.Controllers
             LR.startColor = C1; LR.endColor = C2;
         }
 
-        // Raycasts ahead of the gun offset and sets the laser end to the hit point, or to the crosshair distance.
+        // Raycasts ahead of the gun offset and sets the laser end to the wall it hits, or to the crosshair distance.
+        // UI hits come from UIInteraction (DrawControllerLines). The mask was (int)Layers.UI, a layer number: as a mask
+        // it hit the Default and Ignore Raycast layers, triggers included.
         private void CPRaycast()
         {
             bool Raycast = Physics.Raycast(GunOffset.transform.position, GunOffset.transform.forward,
-                                           out RaycastHit Hit, float.PositiveInfinity, (int)Layers.UI);
+                                           out RaycastHit Hit, float.PositiveInfinity, LayerMaskDefaults.Get(LMD.Environment), QueryTriggerInteraction.Ignore);
             EndPosition = GunOffset.transform.position + (GunOffset.transform.forward * DefaultLength);
             if (Raycast) EndPosition = Hit.point;
         }

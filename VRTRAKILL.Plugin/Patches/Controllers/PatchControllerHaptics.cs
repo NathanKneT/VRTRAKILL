@@ -73,6 +73,7 @@ internal sealed class PatchControllerHaptics
         HapticAction.Execute(0, Duration, Frequency, Amplitude, Source);
     }
 
+    static readonly HashSet<string> UnknownKeys = new HashSet<string>();
     // Returns the controller a rumble key belongs to: the arm hand, the gun hand or both.
     public static SteamVR_Input_Sources ResolveController(string Key)
     {
@@ -107,7 +108,8 @@ internal sealed class PatchControllerHaptics
                 return Vars.Config.Controllers.LeftHanded ? SteamVR_Input_Sources.LeftHand : SteamVR_Input_Sources.RightHand;
 
             default:
-                Debug.LogError("No intensity found for key: " + Key);
+                // once per key: rumbles are resolved every frame
+                if (UnknownKeys.Add(Key)) Vars.Log.LogWarning($"Rumble key {Key} has no hand, so both controllers play it");
                 return SteamVR_Input_Sources.Any;
         }
     }

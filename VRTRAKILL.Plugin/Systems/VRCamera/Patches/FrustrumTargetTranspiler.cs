@@ -17,14 +17,20 @@ internal class FrustrumTargetTranspiler
         yield return AccessTools.Method(typeof(SecondaryRevolver), nameof(SecondaryRevolver.Start));
     }
     // Replaces the Camera.main lookup of the frustum targeter with CameraFrustumTargeter.Instance.
-    static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+    // A game update that changes the lookup leaves the method as it is, with a warning, instead of failing the patch.
+    static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase original)
     {
         // Camera.main.GetComponent<CameraFrustumTargeter>() -> CameraFrustumTargeter.Instance
-        return new CodeMatcher(instructions)
+        CodeMatcher Matcher = new CodeMatcher(instructions)
                 .MatchForward(false,
                     new CodeMatch(i => i.opcode == OpCodes.Call && i.operand is MethodInfo f2 && f2 == AccessTools.PropertyGetter(typeof(Camera), nameof(Camera.main))),
-                    new CodeMatch(i => i.opcode == OpCodes.Callvirt && i.operand.ToString().Contains(nameof(CameraFrustumTargeter))))
-                .SetInstructionAndAdvance(new CodeInstruction(OpCodes.Call, AccessTools.PropertyGetter(typeof(CameraFrustumTargeter), nameof(CameraFrustumTargeter.Instance))))
+                    new CodeMatch(i => i.opcode == OpCodes.Callvirt && i.operand != null && i.operand.ToString().Contains(nameof(CameraFrustumTargeter))));
+        if (Matcher.IsInvalid)
+        {
+            Vars.NoMatch(original, "Camera.main.GetComponent<CameraFrustumTargeter>()")(null);
+            return Matcher.Start().InstructionEnumeration();
+        }
+        return Matcher.SetInstructionAndAdvance(new CodeInstruction(OpCodes.Call, AccessTools.PropertyGetter(typeof(CameraFrustumTargeter), nameof(CameraFrustumTargeter.Instance))))
                 .InstructionEnumeration();
     }
 }

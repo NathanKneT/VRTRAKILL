@@ -14,7 +14,8 @@ internal sealed class GunsP
     static void RLPGC(GunControl __instance)
     {
         __instance.gameObject.AddComponent<VRGunsController>();
-        __instance.GetComponent<WalkingBob>().enabled = false;
+        WalkingBob Bob = __instance.GetComponent<WalkingBob>();
+        if (Bob) Bob.enabled = false;
         __instance.transform.localPosition = Vector3.zero;
     }
     // Centers the gun setter after its weapons reset.

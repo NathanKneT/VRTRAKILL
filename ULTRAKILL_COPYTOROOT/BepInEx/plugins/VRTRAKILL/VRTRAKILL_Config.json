@@ -11,7 +11,7 @@
     "Jump multiplier": 1.0,
     "Height offset (meters)": 0.0,
     "Auto height": true,
-    "Config version": 24,
+    "Config version": 26,
     "Controller Settings": {
       "Deadzone (from 0 to 1)": 0.4,
       "Smooth turning speed": 300.0,
@@ -60,7 +60,9 @@
       "Comfort vignette strength": 0.85,
       "Screen flashes": "Reduced",
       "Low health warning": true,
-      "Weapon charge shake": 0.1
+      "Weapon charge shake": 0.1,
+      "Smooth gravity changes": false,
+      "Smooth gravity time (seconds)": 0.5
     },
     "Movement gestures": {
       "Slam with fists": false,
@@ -82,7 +84,8 @@
       "Headset comparison": "Off"
     },
     "Miscellaneous/Unsorted Settings": {
-      "Game blood and oil stains (experimental)": false
+      "Game blood and oil stains (experimental)": false,
+      "Mirror fix for VR eyes": true
     },
     "Auto update": "Notify"
   }
