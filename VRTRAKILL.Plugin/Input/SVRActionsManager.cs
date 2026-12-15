@@ -385,6 +385,8 @@ namespace Plugin.Systems.Input
                 case "slot1": Slot1H(null, SteamVR_Input_Sources.Any, Down); break;
                 case "slot2": Slot2H(null, SteamVR_Input_Sources.Any, Down); break;
                 case "next": NextWeaponH(null, SteamVR_Input_Sources.Any, Down); break;
+                // the weapon wheel button: SteamVR sends its held and its click outputs together
+                case "wheel": OpenWeaponWheelH(null, SteamVR_Input_Sources.Any, Down); WeaponWheelHoldH(null, SteamVR_Input_Sources.Any, Down); break;
                 case "stickup": IterateWeaponH(null, SteamVR_Input_Sources.Any, Down ? Vector2.up : Vector2.zero, Vector2.zero); break;
                 case "stickdown": IterateWeaponH(null, SteamVR_Input_Sources.Any, Down ? Vector2.down : Vector2.zero, Vector2.zero); break;
             }
@@ -488,21 +490,111 @@ namespace Plugin.Systems.Input
 
         private static bool WeaponWheelHeld, LastWeaponDown;
         private static SteamVR_Action_Boolean WeaponWheelHoldAction;
-        // Presses the last weapon bind, which opens the weapon wheel while held, and releases it once the button is also up.
+        // Starts timing a press of the weapon wheel button; TickWeaponWheel does the rest.
         private static void OpenWeaponWheelH(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource, bool newState)
         {
             if (newState == OpenWeaponWheel) return;
             OpenWeaponWheel = newState;
-            if (OpenWeaponWheel && !LastWeaponDown) { LastWeaponDown = true; TriggerKey(true, false, ConfigMaster.KLastWeapon, ConfigMaster.MLastWeapon); }
-            // SteamVR's held output ends after the long press delay (1 s at most), so a held button keeps the bind down until WeaponWheelHoldH
-            else if (!OpenWeaponWheel && !WeaponWheelHeld && LastWeaponDown) { LastWeaponDown = false; TriggerKey(false, true, ConfigMaster.KLastWeapon, ConfigMaster.MLastWeapon); }
+            if (OpenWeaponWheel) StartWheelPress();
         }
-        // Stores the weapon wheel button's click and releases the last weapon bind when the button goes up after the held output ended.
+        // Stores the weapon wheel button's click. SteamVR's held output ends after the long press delay (1 s at most), so
+        // the click says when a long press really ends.
         private static void WeaponWheelHoldH(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource, bool newState)
         {
             if (newState == WeaponWheelHeld) return;
             WeaponWheelHeld = newState;
-            if (!WeaponWheelHeld && !OpenWeaponWheel && LastWeaponDown) { LastWeaponDown = false; TriggerKey(false, true, ConfigMaster.KLastWeapon, ConfigMaster.MLastWeapon); }
+            if (WeaponWheelHeld) StartWheelPress();
+        }
+
+        // The game's hold time for the weapon wheel, which is also the longest tap for quick swap (GunControl, in game time).
+        private const float WheelHoldTime = 0.25f;
+        // Longer than SteamVR's double press, so the pause's second press finds the first press's swap (EscapeH).
+        private const float DoubleTapWindow = 0.75f;
+        private static float WheelPressTime = -1f, LastWeaponDownTime, LastQuickSwapTime = -10f;
+        private static bool WheelPressInMenu, LastWeaponLong;
+        // Starts timing a press of the weapon wheel button (its held or its click output, whichever comes first).
+        private static void StartWheelPress()
+        {
+            if (LastWeaponDown || WheelPressTime >= 0f) return;
+            WheelPressTime = Time.time;
+            WheelPressInMenu = Vars.IsPaused;
+        }
+        // The button holds the "Last Used Weapon" key, or "Previous Variation" when the game has none (ConfigMaster),
+        // and a short press of either key does something else (a quick swap the key may not reach, a variation change).
+        // So the mod times the press every frame: shorter than WheelHoldTime is a quick swap; longer presses the key and
+        // makes the game read it as already held (MakeWheelKeyLong), so the game opens the wheel at once and the key's
+        // release only picks the wheel's weapon. The key goes up with the button.
+        private static void TickWeaponWheel()
+        {
+            bool Down = OpenWeaponWheel || WeaponWheelHeld;
+            float Now = Time.time;
+            if (WheelPressTime >= 0f)
+            {
+                if (!Down)
+                {
+                    WheelPressTime = -1f;
+                    // a press in a menu goes back a page (MenuBackH)
+                    if (!WheelPressInMenu && !Vars.IsPaused && QuickSwap()) LastQuickSwapTime = Now;
+                }
+                else if (Now - WheelPressTime >= WheelHoldTime)
+                {
+                    WheelPressTime = -1f;
+                    LastWeaponDown = true; LastWeaponLong = false; LastWeaponDownTime = Time.unscaledTime;
+                    TriggerKey(true, false, ConfigMaster.KLastWeapon, ConfigMaster.MLastWeapon);
+                }
+            }
+            else if (LastWeaponDown)
+            {
+                if (!LastWeaponLong) LastWeaponLong = MakeWheelKeyLong();
+                // the game reads the key a frame or two after it is sent; without a key or game input, stop waiting.
+                // A pause lets go at once: it closes the wheel, and a key held through it would reopen the wheel after.
+                bool Waited = LastWeaponLong || Time.unscaledTime - LastWeaponDownTime > 0.5f;
+                if ((!Down && Waited) || Vars.IsPaused)
+                {
+                    LastWeaponDown = false;
+                    TriggerKey(false, true, ConfigMaster.KLastWeapon, ConfigMaster.MLastWeapon);
+                }
+            }
+        }
+        private static readonly System.Reflection.MethodInfo SetPerformedTime =
+            HarmonyLib.AccessTools.PropertySetter(typeof(InputActionState), nameof(InputActionState.PerformedTime));
+        private static bool PerformedTimeFailed;
+        // Moves the press time of the key the mod holds ("Last Used Weapon", or "Previous Variation") back by more than the
+        // wheel's hold time: the game shows the wheel on its next frame, and reads the release as the end of a long
+        // press. Measuring it in game time would not work: the open wheel slows the game to a quarter.
+        // Returns true once the game has the key down.
+        private static bool MakeWheelKeyLong()
+        {
+            try
+            {
+                PlayerInput Source = MonoSingleton<InputManager>.Instance?.InputSource;
+                if (Source == null) return false;
+                // only that key: another button may hold the other action for itself
+                InputActionState State = ConfigMaster.LastWeaponIsPrevVariation ? Source.PreviousVariation : Source.LastWeapon;
+                if (State == null || !State.IsPressed) return false;
+                if (State.HoldTime < WheelHoldTime * 2f) SetPerformedTime.Invoke(State, new object[] { Time.time - WheelHoldTime * 2f });
+                return true;
+            }
+            catch (System.Exception E)
+            {
+                if (!PerformedTimeFailed) { PerformedTimeFailed = true; Vars.Log.LogWarning($"The weapon wheel key can't be made a long press: {E.Message}"); }
+                return false;
+            }
+        }
+        // Switches to the last used weapon, as the game does for a short "Last Used Weapon" press (GunControl.Update).
+        // Returns true when it switched.
+        private static bool QuickSwap()
+        {
+            try
+            {
+                GunControl GC = MonoSingleton<GunControl>.Instance;
+                if (!GC || !GC.activated || GameStateManager.Instance == null || GameStateManager.Instance.PlayerInputLocked) return false;
+                int Slot = GC.lastSlotIndex; // 69 is the game's "none"
+                if (Slot < 1 || Slot > GC.slots.Count || GC.slots[Slot - 1] == null) return false;
+                GC.SwitchWeapon(Slot, null, useRetainedVariation: true);
+                return true;
+            }
+            catch (System.Exception E) { Vars.Log.LogWarning($"Quick swap failed: {E.Message}"); return false; }
         }
         // Stores the weapon wheel stick axis.
         private static void WeaponWheelScrollH(SteamVR_Action_Vector2 fromAction, SteamVR_Input_Sources fromSource, Vector2 axis, Vector2 delta)
@@ -541,7 +633,19 @@ namespace Plugin.Systems.Input
 
         // Presses or releases Escape when the escape action changes.
         private static void EscapeH(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource, bool newState)
-        { if (newState != Escape) { Escape = newState; TriggerKey(Escape, !Escape, VirtualKeyCode.ESCAPE, null); } }
+        {
+            if (newState == Escape) return;
+            Escape = newState;
+            // a double press of the weapon wheel button pauses, and its first press was a quick swap: swap back first,
+            // before the pause locks input. The button is down for its second press; a pause button is another button.
+            if (Escape && !Vars.IsPaused && Time.time - LastQuickSwapTime < DoubleTapWindow)
+            {
+                // SteamVR may update this action before the button's click this frame
+                WeaponWheelHoldAction?.UpdateValues();
+                if (OpenWeaponWheel || WeaponWheelHeld) { LastQuickSwapTime = -10f; QuickSwap(); }
+            }
+            TriggerKey(Escape, !Escape, VirtualKeyCode.ESCAPE, null);
+        }
 
         private static SteamVR_Action_Boolean MenuBackAction;
         private static int RuntimeActionsInitFrame;
@@ -554,6 +658,7 @@ namespace Plugin.Systems.Input
             WeaponWheelHoldAction?.UpdateValues();
             PrevVariationAction?.UpdateValues();
             MenuBackAction?.UpdateValues();
+            TickWeaponWheel();
         }
         // Presses Escape, the game's menu back key, for a press that starts in a menu, and releases it with the press.
         private static void MenuBackH(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource, bool newState)

@@ -134,6 +134,7 @@ How to connect each headset (PS VR2 adapter, Quest Link, Virtual Desktop, Steam 
 | Change fist (Feedbacker / Knuckleblaster) | (L) Square | (L) X |
 | Change weapon variation | (L) Triangle | (L) Y |
 | Next / previous weapon | Push (R) stick up / down | Push (R) stick up / down |
+| Last used weapon (quick swap) | Tap (R) Circle | Tap (R) B |
 | Weapon wheel | Hold (R) Circle, aim with the (L) stick, let go to switch | Hold (R) B, aim with the (L) stick, let go to switch |
 | Pause | (R) Options, or double tap (R) Circle | Double tap (R) B |
 | Menu: select | Point a controller and pull its trigger, or (R) Cross on the highlighted item | Point a controller and pull its trigger, or (R) A on the highlighted item |
@@ -142,7 +143,7 @@ How to connect each headset (PS VR2 adapter, Quest Link, Virtual Desktop, Steam 
 | Menu: back | Press (R) Circle once | Press (R) B once |
 
 - Push the right stick firmly up or down for the next or previous weapon. It follows the game's mouse wheel options (weapons, variations, reversed). Left or right turns, and a slide (stick click) never switches weapons.
-- A single press of (R) Circle or (R) B does nothing in play, so the button only pauses on a double tap. In a menu, one press goes back one page.
+- In play, a tap of (R) Circle or (R) B switches back to your last weapon, and a double tap pauses without changing your weapon. In a menu, one press goes back one page.
 - In menus the select buttons do not jump, shoot or punch, also when the menu closes while you hold them. In a shop, the jump button on a shop button clicks it.
 - PS VR2: (L) Create is not used, SteamVR takes it for screenshots. Quest: the (L) menu button opens the SteamVR menu, games cannot use it.
 - With `Left handed` on, every button and stick swaps sides: you shoot with the left trigger, move with the right stick and turn with the left. On PS VR2, Cross becomes Square, Circle becomes Triangle and Options becomes Create. On Quest, A becomes X and B becomes Y. The prompts follow.

@@ -97,6 +97,7 @@ Pico controllers use the Quest Touch column.
 | Change weapon variation | (L) Y | (L) triangle | (L) B | (L) d-pad up or right, or (R) Y | (L) trackpad click up | (L) trackpad click up |
 | Previous weapon variation | not bound | not bound | not bound | (L) d-pad left, or (R) X | not bound | not bound |
 | Next / previous weapon | (R) stick up / down | (R) stick up / down | (R) thumbstick up / down | (R) stick up / down, or (R) / (L) bumper | not bound | (R) stick up / down |
+| Last used weapon (quick swap) | (R) B tap | (R) circle tap | (R) B tap | (R) B tap | (R) menu tap | (R) menu tap |
 | Weapon wheel | (R) B held | (R) circle held | (R) B held | (R) B held | (R) menu held | (R) menu held |
 | Weapon wheel scroll | (L) stick | (L) stick | (L) thumbstick | (L) stick | (L) trackpad touch | (L) stick |
 | Pause | (R) B double | (R) Options, or (R) circle double | (R) B double | (R) Menu, or (R) B double | (R) menu double | (L) menu, or (R) menu double |
@@ -109,7 +110,7 @@ This layout follows the common VR shooter layout: Meta's controller guidance and
 
 The jump button jumps in game and selects in menus. In menus, point with either controller: its trigger selects what the laser points at. The left stick moves the highlight and the jump button selects the highlighted item. In menus the jump and trigger buttons do not jump, shoot or punch, also when the menu closes while you hold them. In a shop, the jump button on a shop button clicks it; anywhere else it jumps. "Change weapon variation" only changes the variation. "Previous weapon variation" presses the game's "Previous Variation" key: a short press goes back one variation, a long one opens the weapon wheel, as on a keyboard.
 
-A single press of the weapon wheel button goes back one menu page. On the first pause page it closes the pause menu, like Escape on a keyboard. In play a single press does nothing, so the button only pauses on a double press. In a menu a double press goes back once. A single press counts after the double press time has passed, so back comes a moment after the press.
+A single press of the weapon wheel button goes back one menu page. On the first pause page it closes the pause menu, like Escape on a keyboard. In play a single press switches back to the last used weapon (quick swap), and a double press pauses without changing weapons. In a menu a double press goes back once. A single press counts after the double press time has passed, so back comes a moment after the press.
 
 A push of the turn stick that is more up or down than left or right does not turn. A firm one switches weapons; a slide (stick click) never does, and the stick must come back to the middle before the next switch.
 
@@ -126,7 +127,7 @@ If the buttons still act like an older version, reset SteamVR to the default bin
 - Pico: the layout is checked against the Pico profile of SteamVR's Steam Link driver. PICO Connect's own driver could not be checked.
 - Quest: the (L) menu button opens the SteamVR menu. Games cannot use it, so pause is a double tap of (R) B.
 - WMR: the binding was checked against Valve's WMR example binding and ALVR's WMR controller profile, not against Microsoft's own driver profile.
-- The weapon wheel button presses the key the game uses for "Last Used Weapon". The game has no keyboard key for it by default, so the mod presses the "Previous Variation" key (Q) instead, which opens the wheel when held. Bind a keyboard key to "Last Used Weapon" in the game's controls to get quick swap.
+- The mod times the weapon wheel button itself: a tap of less than 0.25 s is a quick swap; a longer press holds the game's "Last Used Weapon" key, or the "Previous Variation" key (Q) when "Last Used Weapon" has no keyboard key (the default), and both open the wheel.
 - Left-handed layouts ("Left handed" in the config) are mirrored from the right-handed ones with each driver's mirror table and checked against the driver input profiles. They are not tested on hardware yet. A layout you saved yourself in SteamVR wins over them.
 - After an update that changes a default binding, SteamVR can keep the old one. Select the default binding again in the binding screen.
 

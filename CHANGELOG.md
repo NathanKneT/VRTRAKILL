@@ -8,6 +8,7 @@
 - Menus that other mods open late show in the headset (#4; likely what kept Angry Level Loader's menu from working in the main menu, not confirmed yet). A menu that appeared a few seconds after a scene loaded stayed flat-screen only: the headset never showed it and the laser could not reach it. Such menus are now converted whenever they show up.
 - Steam Frame controllers use more of their buttons (#7). The bumpers switch to the next or previous weapon, and d-pad left / right or (R) X / Y go to the previous or next weapon variation. "Previous Weapon Variation" is a new action: like "Next Weapon" and "Previous Weapon", it can be put on any controller's buttons in SteamVR's binding screen. The left-handed layout mirrors the new buttons. If the buttons still act like before, pick the default layout again in SteamVR.
 - Push the turn stick up or down to switch to the next or previous weapon, on every controller with a stick. It follows the game's mouse wheel options, takes a firm push, and never fires during a slide (the stick's click). The Vive wand's trackpad is left out.
+- A tap of the weapon wheel button is a quick swap to your last weapon. The game has no key for "Last Used Weapon" by default, so the button held "Previous Variation" instead, and a tap changed the variation. The mod now times the press: a tap swaps, a hold opens the wheel as before, and a double tap still pauses, without changing your weapon.
 
 ## 2.0.4
 

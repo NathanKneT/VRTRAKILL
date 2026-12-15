@@ -371,9 +371,10 @@ namespace Plugin.Systems
         }
 
         // A line "inputtest": presses buttons through the mod's SteamVR handlers, as the controllers do, and checks the game
-        // reacted: weapon slot keys, the wheel (next weapon), the turn stick up and down, shoot (the revolver's Shoot
-        // runs), jump (NewMovement.Jump runs) and pause then unpause. Logs "Input test, <what>: ... -> OK" or
-        // "-> DIFFERENT".
+        // reacted: weapon slot keys, the wheel (next weapon), the turn stick up and down, the weapon wheel button (a tap
+        // swaps back, a hold opens the wheel and changes nothing, a double tap pauses on the same weapon), shoot (the
+        // revolver's Shoot runs), jump (NewMovement.Jump runs) and pause then unpause. Logs "Input test, <what>: ... -> OK"
+        // or "-> DIFFERENT".
         private static bool InputTest;
         private static int Shots, Jumps;
         private static void CountShot() => Shots++;
@@ -385,6 +386,8 @@ namespace Plugin.Systems
             Input.SVRActionsManager.TestButton(Button, false);
             T = Clock.Elapsed.TotalSeconds; while (Clock.Elapsed.TotalSeconds < T + After) yield return null;
         }
+        private static IEnumerator Wait(System.Diagnostics.Stopwatch Clock, double Seconds)
+        { double T = Clock.Elapsed.TotalSeconds; while (Clock.Elapsed.TotalSeconds < T + Seconds) yield return null; }
         private static void Report(string What, bool Ok, string Detail)
             => Vars.Log.LogWarning($"Input test, {What}: {Detail} -> {(Ok ? "OK" : "DIFFERENT")} (window focused {Application.isFocused}, virtual input {Input.SVRActionsManager.UseVirtualInput}).");
         private static IEnumerator MeasureInput(System.Diagnostics.Stopwatch Clock)
@@ -413,6 +416,32 @@ namespace Plugin.Systems
             Report("next weapon (turn stick up)", W4 != W3, $"slot {S3} -> {S4}");
             yield return Press(Clock, "stickdown", 1.2);
             Report("previous weapon (turn stick down)", GC.currentWeapon != W4 && GC.currentWeapon == W3, $"slot {S4} -> {GC.currentSlotIndex}, back to the first weapon {GC.currentWeapon == W3}");
+
+            yield return Press(Clock, "slot1", 1.2);
+            int SA = GC.currentSlotIndex;
+            yield return Press(Clock, "slot2", 1.2);
+            int SB = GC.currentSlotIndex;
+            yield return Press(Clock, "wheel", 1.2);
+            Report("quick swap (weapon wheel button tap)", SA != SB && GC.currentSlotIndex == SA, $"slot {SB} -> {GC.currentSlotIndex}, last weapon was slot {SA}");
+
+            int SH = GC.currentSlotIndex, VH = GC.currentVariationIndex;
+            Input.SVRActionsManager.TestButton("wheel", true);
+            yield return Wait(Clock, .6);
+            bool WheelOpen = Vars.IsWeaponWheelPresent;
+            Input.SVRActionsManager.TestButton("wheel", false);
+            yield return Wait(Clock, 1.2);
+            Report("weapon wheel (weapon wheel button held)", WheelOpen && !Vars.IsWeaponWheelPresent && GC.currentSlotIndex == SH && GC.currentVariationIndex == VH,
+                   $"wheel open {WheelOpen}, closed after {!Vars.IsWeaponWheelPresent}, slot {SH} -> {GC.currentSlotIndex}, variation {VH} -> {GC.currentVariationIndex}");
+
+            // SteamVR's double press: a tap, then a second press that also sends the pause action
+            int SD = GC.currentSlotIndex;
+            yield return Press(Clock, "wheel", .1);
+            Input.SVRActionsManager.TestButton("wheel", true); Input.SVRActionsManager.TestButton("escape", true);
+            yield return Wait(Clock, .1);
+            Input.SVRActionsManager.TestButton("wheel", false); Input.SVRActionsManager.TestButton("escape", false);
+            yield return Wait(Clock, 1.2);
+            Report("double tap of the weapon wheel button", Vars.IsPaused && GC.currentSlotIndex == SD, $"paused {Vars.IsPaused}, slot {SD} -> {GC.currentSlotIndex}");
+            if (Vars.IsPaused) yield return Press(Clock, "escape", 1.2);
 
             yield return Press(Clock, "slot1", 1.5);
             int ShotsBefore = Shots;

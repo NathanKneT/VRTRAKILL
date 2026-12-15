@@ -10,6 +10,9 @@ namespace Plugin.Prefs
     {
         public static string ConfigPath = $"{PluginInfo.PluginPath}\\VRTRAKILL_Config.json";
 
+        // true when KLastWeapon / MLastWeapon are the "Previous Variation" key (the game has no "Last Used Weapon" key)
+        public static bool LastWeaponIsPrevVariation;
+
         public static VirtualKeyCode?
             KShoot = null, KAltShoot = null, KPunch = null,
 
@@ -122,8 +125,10 @@ namespace Plugin.Prefs
                 InputMap.KeysM.TryGetValue(Binds.Slot9[0].Path, out MSlot9);
                 #endregion
 
-                // "Last Used Weapon" has no keyboard default; holding "Previous Variation" also opens the wheel (GunControl)
-                if (KLastWeapon == null && MLastWeapon == null)
+                // "Last Used Weapon" has no keyboard default; holding "Previous Variation" also opens the wheel (GunControl).
+                // SVRActionsManager.TickWeaponWheel only holds the key once the press is long, so a tap is never a variation change
+                LastWeaponIsPrevVariation = KLastWeapon == null && MLastWeapon == null;
+                if (LastWeaponIsPrevVariation)
                 {
                     InputMap.Keys.TryGetValue(Binds.PrevVariation[0].Path, out KLastWeapon);
                     InputMap.KeysM.TryGetValue(Binds.PrevVariation[0].Path, out MLastWeapon);
