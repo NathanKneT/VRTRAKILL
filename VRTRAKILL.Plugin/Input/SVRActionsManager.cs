@@ -38,6 +38,7 @@ namespace Plugin.Systems.Input
             RHPrimaryFire = false,
             RHAltFire = false,
             ChangeVariation = false,
+            PrevVariation = false,
             OpenWeaponWheel = false,
             NextWeapon = false,
             PrevWeapon = false;
@@ -259,7 +260,7 @@ namespace Plugin.Systems.Input
             // Go back, pause, etc.
             Listen(SteamVR_Actions._default.Escape, EscapeH);
 
-            // the generated SteamVR_Actions class has no WeaponWheelHold or MenuBack, so they are built from their paths and updated in UpdateRuntimeActions
+            // the generated SteamVR_Actions class has no WeaponWheelHold, PrevVariation or MenuBack, so they are built from their paths and updated in UpdateRuntimeActions
             try
             {
                 SteamVR_Action_Boolean Hold = SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/default/in/WeaponWheelHold");
@@ -275,6 +276,20 @@ namespace Plugin.Systems.Input
             // a failed optional action must not stop VR start-up
             catch (System.Exception E) { Vars.Log.LogWarning($"The weapon wheel closes after the long press delay, the WeaponWheelHold action failed: {E.Message}"); }
             RuntimeActionsInitFrame = Time.frameCount;
+            try
+            {
+                SteamVR_Action_Boolean Prev = SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/default/in/PrevVariation");
+                Prev.Initialize(true, false);
+                if (Prev.handle == 0) Vars.Log.LogWarning("SteamVR has no handle for the PrevVariation action. Previous weapon variation is off.");
+                else
+                {
+                    Prev.ForceAddSourceToUpdateList(SteamVR_Input_Sources.Any);
+                    Listen(Prev, PrevVariationH);
+                    PrevVariationAction = Prev;
+                }
+            }
+            // a failed optional action must not stop VR start-up
+            catch (System.Exception E) { Vars.Log.LogWarning($"Previous weapon variation is off, the PrevVariation action failed: {E.Message}"); }
             try
             {
                 SteamVR_Action_Boolean Back = SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/default/in/MenuBack");
@@ -451,6 +466,11 @@ namespace Plugin.Systems.Input
         // Presses or releases the change variation bind when the action changes.
         private static void ChangeWeaponVariationH(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource, bool newState)
         { if (newState != ChangeVariation) { ChangeVariation = newState; TriggerKey(ChangeVariation, !ChangeVariation, ConfigMaster.KChangeVariation, ConfigMaster.MChangeVariation); } }
+        private static SteamVR_Action_Boolean PrevVariationAction;
+        // Presses or releases the previous variation bind when the action changes. Like the key, a press under 0.25 s
+        // changes the variation and a longer one opens the weapon wheel (GunControl).
+        private static void PrevVariationH(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource, bool newState)
+        { if (newState != PrevVariation) { PrevVariation = newState; TriggerKey(PrevVariation, !PrevVariation, ConfigMaster.KPrevVariation, ConfigMaster.MPrevVariation); } }
         // Scrolls the mouse wheel up once when the next weapon action is pressed.
         private static void NextWeaponH(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource, bool newState)
         { if (newState != NextWeapon) { NextWeapon = newState; if (NextWeapon) MouseScroll(1); } }
@@ -518,12 +538,13 @@ namespace Plugin.Systems.Input
         private static SteamVR_Action_Boolean MenuBackAction;
         private static int RuntimeActionsInitFrame;
         private static bool MenuBackSent;
-        // Updates the WeaponWheelHold and MenuBack actions once per frame; SteamVR_Input only updates the actions of the generated class.
+        // Updates the WeaponWheelHold, PrevVariation and MenuBack actions once per frame; SteamVR_Input only updates the actions of the generated class.
         public static void UpdateRuntimeActions()
         {
             // a read before SteamVR_Input's first update of the action set logs NoData
             if (Time.frameCount <= RuntimeActionsInitFrame + 1) return;
             WeaponWheelHoldAction?.UpdateValues();
+            PrevVariationAction?.UpdateValues();
             MenuBackAction?.UpdateValues();
         }
         // Presses Escape, the game's menu back key, for a press that starts in a menu, and releases it with the press.

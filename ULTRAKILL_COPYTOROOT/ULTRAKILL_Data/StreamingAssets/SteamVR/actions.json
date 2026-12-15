@@ -52,6 +52,11 @@
       "type": "boolean"
     },
     {
+      "name": "/actions/default/in/PrevVariation",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
       "name": "/actions/default/in/IterateWeapon",
       "type": "vector2",
       "requirement": "optional"
@@ -247,7 +252,10 @@
       "/actions/default/in/OpenWeaponWheel": "(Press) Quick Swap / (Hold) Open Weapon Wheel",
       "/actions/default/in/WeaponWheelHold": "Keep Weapon Wheel Open (same button, Click)",
       "/actions/default/in/ChangeWeaponVariation": "Change Weapon Variation",
+      "/actions/default/in/PrevVariation": "Previous Weapon Variation",
       "/actions/default/in/IterateWeapon": "Weapon Scroll",
+      "/actions/default/in/NextWeapon": "Next Weapon",
+      "/actions/default/in/PrevWeapon": "Previous Weapon",
       "/actions/default/in/SwapHand": "Change Fist",
       "/actions/default/in/Slot1": "Weapon Slot 1",
       "/actions/default/in/Slot2": "Weapon Slot 2",

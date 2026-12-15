@@ -16,7 +16,7 @@ namespace Plugin.Prefs
             KJump = null, KSlide = null, KDash = null,
 
             KLastWeapon = null, KPrevWeapon = null, KNextWeapon = null,
-            KChangeVariation = null,
+            KChangeVariation = null, KPrevVariation = null,
 
             KSwapHand = null,
             KWhiplash = null,
@@ -30,7 +30,7 @@ namespace Plugin.Prefs
             MJump = null, MSlide = null, MDash = null,
 
             MLastWeapon = null, MPrevWeapon = null, MNextWeapon = null,
-            MChangeVariation = null,
+            MChangeVariation = null, MPrevVariation = null,
 
             MSwapHand = null,
             MWhiplash = null,
@@ -77,6 +77,7 @@ namespace Plugin.Prefs
 
                 InputMap.Keys.TryGetValue(Binds.LastWeapon[0].Path, out KLastWeapon);
                 InputMap.Keys.TryGetValue(Binds.ChangeVariation[0].Path, out KChangeVariation);
+                InputMap.Keys.TryGetValue(Binds.PrevVariation[0].Path, out KPrevVariation);
 
                 InputMap.Keys.TryGetValue(Binds.ChangeFist[0].Path, out KSwapHand);
                 InputMap.Keys.TryGetValue(Binds.Hook[0].Path, out KWhiplash);
@@ -104,6 +105,7 @@ namespace Plugin.Prefs
 
                 InputMap.KeysM.TryGetValue(Binds.LastWeapon[0].Path, out MLastWeapon);
                 InputMap.KeysM.TryGetValue(Binds.ChangeVariation[0].Path, out MChangeVariation);
+                InputMap.KeysM.TryGetValue(Binds.PrevVariation[0].Path, out MPrevVariation);
 
                 InputMap.KeysM.TryGetValue(Binds.ChangeFist[0].Path, out MSwapHand);
                 InputMap.KeysM.TryGetValue(Binds.Hook[0].Path, out MWhiplash);

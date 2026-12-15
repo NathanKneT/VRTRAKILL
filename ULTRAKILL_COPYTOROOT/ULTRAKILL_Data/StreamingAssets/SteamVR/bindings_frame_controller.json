@@ -96,6 +96,33 @@
         {
           "inputs": {
             "click": {
+              "output": "/actions/default/in/prevvariation"
+            }
+          },
+          "mode": "button",
+          "path": "/user/hand/left/input/dpad_left"
+        },
+        {
+          "inputs": {
+            "click": {
+              "output": "/actions/default/in/changeweaponvariation"
+            }
+          },
+          "mode": "button",
+          "path": "/user/hand/left/input/dpad_right"
+        },
+        {
+          "inputs": {
+            "click": {
+              "output": "/actions/default/in/prevweapon"
+            }
+          },
+          "mode": "button",
+          "path": "/user/hand/left/input/bumper"
+        },
+        {
+          "inputs": {
+            "click": {
               "output": "/actions/default/in/slide"
             },
             "position": {
@@ -155,6 +182,33 @@
           },
           "mode": "button",
           "path": "/user/hand/right/input/b"
+        },
+        {
+          "inputs": {
+            "click": {
+              "output": "/actions/default/in/prevvariation"
+            }
+          },
+          "mode": "button",
+          "path": "/user/hand/right/input/x"
+        },
+        {
+          "inputs": {
+            "click": {
+              "output": "/actions/default/in/changeweaponvariation"
+            }
+          },
+          "mode": "button",
+          "path": "/user/hand/right/input/y"
+        },
+        {
+          "inputs": {
+            "click": {
+              "output": "/actions/default/in/nextweapon"
+            }
+          },
+          "mode": "button",
+          "path": "/user/hand/right/input/bumper"
         },
         {
           "inputs": {
