@@ -28,6 +28,13 @@ namespace Plugin
         public void Awake()
         {
             Log = Logger;
+            // first, so every log says which build it comes from, flat or VR
+#if THUNDERSTORE
+            const string Build = "Thunderstore";
+#else
+            const string Build = "GitHub";
+#endif
+            Log.LogMessage($"{PluginInfo.PLUGIN_NAME} {PluginInfo.PLUGIN_VERSION} ({Build} build) by {PluginInfo.AUTHOR}, https://{PluginInfo.REPO}, {PluginInfo.BASED_ON}. AGPL-3.0.");
             // VR or flat is decided first: a flat game gets nothing of the mod (no patches, no SteamVR), so it plays
             // like the unmodded game on the monitor
             string Start = StartMode(out string Why);

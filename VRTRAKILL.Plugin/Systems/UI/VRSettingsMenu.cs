@@ -57,7 +57,9 @@ namespace Plugin.Systems.UI
 
             float Height = ButtonRect.rect.height, Gap = Height * .25f;
             float Width = ButtonRect.rect.width * 1.35f;
-            Column.sizeDelta = new Vector2(Width + Gap * 2, (Height + Gap) * (Items.Count + 1) + Gap);
+            // three small lines of credit under the buttons
+            float CreditHeight = Height * 1.5f;
+            Column.sizeDelta = new Vector2(Width + Gap * 2, (Height + Gap) * (Items.Count + 1) + Gap + CreditHeight + Gap);
             // to the right of the pause menu, top edges level
             Column.anchoredPosition = Menu.anchoredPosition + new Vector2((Menu.rect.width + Column.sizeDelta.x) * .5f + Gap * 2, (Menu.rect.height - Column.sizeDelta.y) * .5f);
 
@@ -98,6 +100,19 @@ namespace Plugin.Systems.UI
                 It.Label = G.GetComponentInChildren<TMP_Text>(true);
                 if (It.Label != null) { It.Label.enableAutoSizing = true; It.Label.fontSizeMax = It.Label.fontSize; It.Label.fontSizeMin = It.Label.fontSize * .5f; }
             }
+
+            // credit: version, maintainer, source and upstream, dimmed, under the last button; text only, takes no input
+            TMP_Text Credit = Instantiate(Title.gameObject, Column, false).GetComponent<TMP_Text>();
+            Credit.name = "VR Credit";
+            RectTransform CR = (RectTransform)Credit.transform;
+            CR.sizeDelta = new Vector2(Width, CreditHeight);
+            CR.anchoredPosition = new Vector2(0, -Gap - (Height + Gap) * (Items.Count + 1));
+            Credit.text = $"{PluginInfo.PLUGIN_NAME} {PluginInfo.PLUGIN_VERSION} by {PluginInfo.AUTHOR}\n{PluginInfo.REPO}\n{PluginInfo.BASED_ON}";
+            // as written: the link and the names keep their case even if the button labels are set to capitals
+            Credit.fontStyle &= ~(FontStyles.UpperCase | FontStyles.LowerCase | FontStyles.SmallCaps);
+            Credit.enableAutoSizing = true; Credit.fontSizeMax = Title.fontSize * .4f; Credit.fontSizeMin = Title.fontSize * .2f;
+            Color Dim = Title.color; Dim.a *= .6f; Credit.color = Dim;
+            Credit.raycastTarget = false;
             Refresh();
             UIConverter.ConvertCanvas(Column.GetComponentInParent<Canvas>());
         }

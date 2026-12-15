@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.6
+
+- The VR column in the pause menu ends with the mod's version, who maintains it, where its source is and the mod it is based on, and the mod's first line in the log says the same, plus whether it is the GitHub or the Thunderstore build, so a report says which build it comes from.
+
 ## 2.0.5
 
 - The view no longer freezes in another mod's menu (#1). Configgy pauses the game by turning off the game's camera script, and the mod moved the eyes from that script, so the picture stuck to your face while your hands still moved. While a pause has that script off, the mod now moves the view with your head itself. The log also keeps a few errors from each part of the mod, instead of a few in total.
