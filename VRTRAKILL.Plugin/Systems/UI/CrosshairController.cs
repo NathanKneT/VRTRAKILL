@@ -34,7 +34,10 @@ namespace Plugin.Systems.UI
             if (Laser && !Vars.Config.UIInteraction.ControllerBased)
             {
                 transform.localScale = BaseScale;
-                transform.position = Vars.MainCamera.transform.position + (Vars.MainCamera.transform.forward * Length * .25f) + Offset;
+                // ahead of the camera that draws it, which sits between the eyes in VR (Vars.UIView); the game camera can
+                // be well below them (the game lowers it while sliding)
+                Transform View = Vars.UIView;
+                transform.position = View.position + (View.forward * Length * .25f) + Offset;
                 return;
             }
 

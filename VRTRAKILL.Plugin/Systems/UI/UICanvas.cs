@@ -14,16 +14,23 @@ namespace Plugin.Systems.UI
         // Returns the UI size from the config.
         private static float Scale => Vars.Config.UIInteraction.UISize;
 
+        // The canvases are placed and turned from the camera that draws them (Vars.UIView). In VR it sits between the eyes
+        // and turns with them, also through a smooth gravity change ("Smooth gravity changes"), which the game camera
+        // does not: placed from the game camera, the floating HUD and an open menu left the view for the half second the
+        // change eases out. Their up is the one the eyes and hands are placed with, eased the same way.
+        private static Transform View => Vars.UIView;
+        private static Vector3 PlayerUp => VRCamera.Patches.CameraConverterP.TrackingToWorld() * Vector3.up;
+
         // Stores the gaze direction at the UI distance and turns the canvas with the camera.
         private void UpdatePos()
         {
-            LastCamFwd = Vars.MainCamera.transform.forward * Distance;
-            transform.rotation = Vars.MainCamera.transform.rotation;
+            LastCamFwd = View.forward * Distance;
+            transform.rotation = View.rotation;
         }
         // Flattens the stored direction against gravity and turns the canvas upright along it.
         private void ResetPos()
         {
-            Vector3 customUp = Vars.Registered<CameraController>() is CameraController CC ? CC.gravityRotation * Vector3.up : Vector3.up;
+            Vector3 customUp = PlayerUp;
 
             LastCamFwd = Vector3.ProjectOnPlane(LastCamFwd, customUp);
             if (LastCamFwd != Vector3.zero)
@@ -33,10 +40,10 @@ namespace Plugin.Systems.UI
         private void Recenter()
         {
             UpdatePos();
-            Vector3 customUp = Vars.Registered<CameraController>() is CameraController CC ? CC.gravityRotation * Vector3.up : Vector3.up;
+            Vector3 customUp = PlayerUp;
             Vector3 Flat = Vector3.ProjectOnPlane(LastCamFwd, customUp);
             if (Flat.sqrMagnitude < Distance * Distance * .0625f)
-                Flat = Vector3.ProjectOnPlane(Vars.MainCamera.transform.up * (Vector3.Dot(LastCamFwd, customUp) < 0 ? 1 : -1), customUp);
+                Flat = Vector3.ProjectOnPlane(View.up * (Vector3.Dot(LastCamFwd, customUp) < 0 ? 1 : -1), customUp);
             if (Flat != Vector3.zero) LastCamFwd = Flat.normalized * Distance;
         }
 
@@ -88,8 +95,8 @@ namespace Plugin.Systems.UI
         // How far the gaze is from the menu's middle, around the player's up, and how far the menu's side edge is.
         private bool LookingAway(out float Off, out float Edge)
         {
-            Vector3 Up = Vars.Registered<CameraController>() is CameraController CC ? CC.gravityRotation * Vector3.up : Vector3.up;
-            Vector3 Gaze = Vector3.ProjectOnPlane(Vars.MainCamera.transform.forward, Up), Menu = Vector3.ProjectOnPlane(LastCamFwd, Up);
+            Vector3 Up = PlayerUp;
+            Vector3 Gaze = Vector3.ProjectOnPlane(View.forward, Up), Menu = Vector3.ProjectOnPlane(LastCamFwd, Up);
             RectTransform RT = transform as RectTransform;
             float Half = RT != null ? RT.rect.width * Mathf.Abs(transform.lossyScale.x) * .5f : 0f;
             Edge = Half > .01f && !float.IsNaN(Half) && !float.IsInfinity(Half) ? Mathf.Min(Mathf.Atan2(Half, Distance) * Mathf.Rad2Deg, MaxEdge) : MaxEdge;
@@ -156,7 +163,7 @@ namespace Plugin.Systems.UI
                 ResetPos();
             }
             LastChildren = Children;
-            transform.position = Vars.MainCamera.transform.position + LastCamFwd;
+            transform.position = View.position + LastCamFwd;
             // "UI SIZE" in the VR settings applies at once
             if (transform.localScale.x != Scale) transform.localScale = Vector3.one * Scale;
         }

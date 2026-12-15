@@ -317,6 +317,7 @@
     <Compile Include="Systems\VRAvatar\VRigController.cs" />
     <Compile Include="Systems\VRCamera\Patches\A.cs" />
     <Compile Include="Systems\VRCamera\Patches\CameraConverterP.cs" />
+    <Compile Include="Systems\VRCamera\Patches\CameraShakeP.cs" />
     <Compile Include="Systems\VRCamera\Patches\CrashBandicrootCCP.cs" />
     <Compile Include="Systems\VRCamera\Patches\MirrorStereoP.cs" />
     <Compile Include="Systems\VRCamera\Patches\PortalPatch.cs" />

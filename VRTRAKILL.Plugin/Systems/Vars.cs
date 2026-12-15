@@ -87,6 +87,10 @@ namespace Plugin.Systems
         // Returns the VR UI camera.
         public static Camera UICamera
             => UI.UIConverter.UICamera;
+        // Returns where the UI layer is drawn from: the UI camera, which sits between the eyes in VR
+        // (CameraConverterP.PlaceUICamera), else the main camera.
+        public static Transform UIView
+            => UICamera != null ? UICamera.transform : MainCamera.transform;
         #endregion
 
         #region Controllers

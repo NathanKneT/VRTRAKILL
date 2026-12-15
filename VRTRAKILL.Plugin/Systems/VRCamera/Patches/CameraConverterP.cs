@@ -120,9 +120,33 @@ namespace Plugin.Systems.VRCamera.Patches
 
             if (__instance == CameraController.Instance) UpdateHeightAdjust(__instance);
             Vector3 Push = WallPush();
-            PortalAwareSetTransformFromBody(leftEye.transform, InputTracking.GetLocalPosition(XRNode.LeftEye), __instance.transform.rotation, false, Push);
-            PortalAwareSetTransformFromBody(rightEye.transform, InputTracking.GetLocalPosition(XRNode.RightEye), __instance.transform.rotation, false, Push);
+            Vector3 Left = InputTracking.GetLocalPosition(XRNode.LeftEye), Right = InputTracking.GetLocalPosition(XRNode.RightEye);
+            PortalAwareSetTransformFromBody(leftEye.transform, Left, __instance.transform.rotation, false, Push);
+            PortalAwareSetTransformFromBody(rightEye.transform, Right, __instance.transform.rotation, false, Push);
+            PlaceUICamera(__instance, (Left + Right) * .5f, Push);
             EyesPlacedFrame = Time.frameCount; EyesThroughPortals = true;
+        }
+
+        // ---- UI camera ----
+        // The UI camera draws the UI layer over the eyes: the menus, the HUD, the wrist panel and the crosshair
+        // (UIConverter). It was a child of the game camera, which the eyes never follow: the game shakes that camera,
+        // lowers it 62.5 cm while you slide and bobs it 10 cm while you walk, and it stays on the body when you lean. The
+        // menus, 72 m away, hardly moved, but the wrist panel and the crosshair, drawn from the game camera over a world
+        // drawn from the eyes, moved against that world: they shook while sliding (PS VR2 test), and the slide's drop moved
+        // them up the view. In VR it now sits between the eyes, as a child of the player body like them, and is placed
+        // with them on every path that places them (this method: the camera's update, the paused fallback in ModHost, a
+        // portal travel); nothing that moves the game camera reaches it. Unlike the eyes it is not carried through a portal
+        // the head pokes through before the body: the floating menus and HUD (UICanvas, placed from this camera, maybe
+        // before it moves in a frame) and a paused menu that holds its place stay on the body's side, and a portal shows
+        // the same picture from both sides, so they stay in view. In 4-S and Clash mode it stays on the FPS player, as
+        // before.
+        private static void PlaceUICamera(CameraController cc, Vector3 Middle, Vector3 Push)
+        {
+            Camera UICamera = Vars.UICamera;
+            if (UICamera == null || cc.transform.parent == null || !XRSettings.isDeviceActive) return;
+            if (cc == CameraController.Instance && UICamera.transform.parent != cc.transform.parent)
+                UICamera.transform.SetParent(cc.transform.parent, true);
+            PortalAwareSetTransformFromBody(UICamera.transform, Middle, cc.transform.rotation, false, Push, throughPortals: false);
         }
 
         // ---- Walls ----
@@ -224,8 +248,9 @@ namespace Plugin.Systems.VRCamera.Patches
             return UpdateGravityEase(cc) ? GravityEase * Target : Target;
         }
 
-        // Places a transform at a pose relative to the player body, with turn and gravity applied, then moves it through crossed portals.
-        public static void PortalAwareSetTransformFromBody(Transform t, Vector3 localPosition, Quaternion worldRotation, bool hands = false, Vector3 worldPush = default)
+        // Places a transform at a pose relative to the player body, with turn and gravity applied, then moves it through crossed portals
+        // (unless throughPortals is false: the UI camera).
+        public static void PortalAwareSetTransformFromBody(Transform t, Vector3 localPosition, Quaternion worldRotation, bool hands = false, Vector3 worldPush = default, bool throughPortals = true)
         {
             CameraController cc = Vars.Registered<CameraController>();
             if (cc == null || cc.transform.parent == null) return;
@@ -250,7 +275,7 @@ namespace Plugin.Systems.VRCamera.Patches
                 t.SetPositionAndRotation(Head + GravityEase * (t.position - Head) + GravityShift, GravityEase * t.rotation);
             }
 
-            MoveFromPlayerThroughPortals(t);
+            if (throughPortals) MoveFromPlayerThroughPortals(t);
         }
 
         // ---- Smooth gravity changes ----
