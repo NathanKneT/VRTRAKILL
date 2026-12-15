@@ -96,7 +96,7 @@ Pico controllers use the Quest Touch column.
 | Change fist (Feedbacker / Knuckleblaster) | (L) X | (L) square | (L) A | (L) d-pad down | (L) menu | (L) trackpad click down |
 | Change weapon variation | (L) Y | (L) triangle | (L) B | (L) d-pad up or right, or (R) Y | (L) trackpad click up | (L) trackpad click up |
 | Previous weapon variation | not bound | not bound | not bound | (L) d-pad left, or (R) X | not bound | not bound |
-| Next / previous weapon | not bound | not bound | not bound | (R) / (L) bumper | not bound | not bound |
+| Next / previous weapon | (R) stick up / down | (R) stick up / down | (R) thumbstick up / down | (R) stick up / down, or (R) / (L) bumper | not bound | (R) stick up / down |
 | Weapon wheel | (R) B held | (R) circle held | (R) B held | (R) B held | (R) menu held | (R) menu held |
 | Weapon wheel scroll | (L) stick | (L) stick | (L) thumbstick | (L) stick | (L) trackpad touch | (L) stick |
 | Pause | (R) B double | (R) Options, or (R) circle double | (R) B double | (R) Menu, or (R) B double | (R) menu double | (L) menu, or (R) menu double |
@@ -105,13 +105,13 @@ Pico controllers use the Quest Touch column.
 | Menu scroll | (R) stick up / down | (R) stick up / down | (R) thumbstick up / down | (R) stick up / down | (R) trackpad touch up / down | (R) stick up / down |
 | Menu back | (R) B once | (R) circle once | (R) B once | (R) B once | (R) menu once | (R) menu once |
 
-This layout follows the common VR shooter layout: Meta's controller guidance and ULTRAKILL's own gamepad layout. On Steam Frame the bumpers switch to the next or previous weapon; the other controllers have no free button for it, so use the weapon wheel, or bind "Next Weapon", "Previous Weapon" and "Previous Weapon Variation" yourself in SteamVR's binding screen. PS VR2 Create is not bound, because SteamVR uses it for screenshots.
+This layout follows the common VR shooter layout: Meta's controller guidance and ULTRAKILL's own gamepad layout. A firm push of the turn stick up or down switches to the next or previous weapon, following the game's mouse wheel options (weapons, variations, reversed); Steam Frame also has the bumpers for it. The Vive wand's trackpad is left out, since resting a thumb on it would switch weapons. "Previous Weapon Variation" is only bound on Steam Frame: put it on a free button in SteamVR's binding screen if you want it. PS VR2 Create is not bound, because SteamVR uses it for screenshots.
 
 The jump button jumps in game and selects in menus. In menus, point with either controller: its trigger selects what the laser points at. The left stick moves the highlight and the jump button selects the highlighted item. In menus the jump and trigger buttons do not jump, shoot or punch, also when the menu closes while you hold them. In a shop, the jump button on a shop button clicks it; anywhere else it jumps. "Change weapon variation" only changes the variation. "Previous weapon variation" presses the game's "Previous Variation" key: a short press goes back one variation, a long one opens the weapon wheel, as on a keyboard.
 
 A single press of the weapon wheel button goes back one menu page. On the first pause page it closes the pause menu, like Escape on a keyboard. In play a single press does nothing, so the button only pauses on a double press. In a menu a double press goes back once. A single press counts after the double press time has passed, so back comes a moment after the press.
 
-A push of the turn stick that is more up or down than left or right does not turn.
+A push of the turn stick that is more up or down than left or right does not turn. A firm one switches weapons; a slide (stick click) never does, and the stick must come back to the middle before the next switch.
 
 While the weapon wheel is open, the weapon wheel scroll stick points at a weapon and does not move the player. Let go of the wheel button to switch.
 

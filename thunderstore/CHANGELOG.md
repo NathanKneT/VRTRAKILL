@@ -7,6 +7,7 @@
 - No black frame in the left eye when going through a portal (#4). On the frame you went through, the left eye was still drawn from where you stood before, just behind the entry portal. Both eyes now take their view after the move.
 - Menus that other mods open late show in the headset (#4; likely what kept Angry Level Loader's menu from working in the main menu, not confirmed yet). A menu that appeared a few seconds after a scene loaded stayed flat-screen only: the headset never showed it and the laser could not reach it. Such menus are now converted whenever they show up.
 - Steam Frame controllers use more of their buttons (#7). The bumpers switch to the next or previous weapon, and d-pad left / right or (R) X / Y go to the previous or next weapon variation. "Previous Weapon Variation" is a new action: like "Next Weapon" and "Previous Weapon", it can be put on any controller's buttons in SteamVR's binding screen. The left-handed layout mirrors the new buttons. If the buttons still act like before, pick the default layout again in SteamVR.
+- Push the turn stick up or down to switch to the next or previous weapon, on every controller with a stick. It follows the game's mouse wheel options, takes a firm push, and never fires during a slide (the stick's click). The Vive wand's trackpad is left out.
 
 ## 2.0.4
 

@@ -371,8 +371,9 @@ namespace Plugin.Systems
         }
 
         // A line "inputtest": presses buttons through the mod's SteamVR handlers, as the controllers do, and checks the game
-        // reacted: weapon slot keys, the wheel (next weapon), shoot (the revolver's Shoot runs), jump (NewMovement.Jump
-        // runs) and pause then unpause. Logs "Input test, <what>: ... -> OK" or "-> DIFFERENT".
+        // reacted: weapon slot keys, the wheel (next weapon), the turn stick up and down, shoot (the revolver's Shoot
+        // runs), jump (NewMovement.Jump runs) and pause then unpause. Logs "Input test, <what>: ... -> OK" or
+        // "-> DIFFERENT".
         private static bool InputTest;
         private static int Shots, Jumps;
         private static void CountShot() => Shots++;
@@ -405,6 +406,13 @@ namespace Plugin.Systems
             GameObject W2 = GC.currentWeapon; int S2 = GC.currentSlotIndex;
             yield return Press(Clock, "next", 1.2);
             Report("next weapon (wheel)", GC.currentWeapon != W2, $"slot {S2} -> {GC.currentSlotIndex}, weapon {(GC.currentWeapon != W2 ? "changed" : "same")}, scroll switching {MonoSingleton<InputManager>.Instance.ScrOn}");
+
+            GameObject W3 = GC.currentWeapon; int S3 = GC.currentSlotIndex;
+            yield return Press(Clock, "stickup", 1.2);
+            GameObject W4 = GC.currentWeapon; int S4 = GC.currentSlotIndex;
+            Report("next weapon (turn stick up)", W4 != W3, $"slot {S3} -> {S4}");
+            yield return Press(Clock, "stickdown", 1.2);
+            Report("previous weapon (turn stick down)", GC.currentWeapon != W4 && GC.currentWeapon == W3, $"slot {S4} -> {GC.currentSlotIndex}, back to the first weapon {GC.currentWeapon == W3}");
 
             yield return Press(Clock, "slot1", 1.5);
             int ShotsBefore = Shots;

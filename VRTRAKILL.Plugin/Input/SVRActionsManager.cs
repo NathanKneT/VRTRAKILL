@@ -385,6 +385,8 @@ namespace Plugin.Systems.Input
                 case "slot1": Slot1H(null, SteamVR_Input_Sources.Any, Down); break;
                 case "slot2": Slot2H(null, SteamVR_Input_Sources.Any, Down); break;
                 case "next": NextWeaponH(null, SteamVR_Input_Sources.Any, Down); break;
+                case "stickup": IterateWeaponH(null, SteamVR_Input_Sources.Any, Down ? Vector2.up : Vector2.zero, Vector2.zero); break;
+                case "stickdown": IterateWeaponH(null, SteamVR_Input_Sources.Any, Down ? Vector2.down : Vector2.zero, Vector2.zero); break;
             }
         }
         private static void PunchH(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource, bool newState)
@@ -446,10 +448,16 @@ namespace Plugin.Systems.Input
 
         private static bool IterateLatched;
         // Scrolls once per up or down flick in play, unless paused (TurnH scrolls menus) or the weapon wheel is open.
+        // The default layouts put it on the turn stick: up is the next weapon, like the mouse wheel up.
         private static void IterateWeaponH(SteamVR_Action_Vector2 fromAction, SteamVR_Input_Sources fromSource, Vector2 axis, Vector2 delta)
         {
-            if (Vars.IsWeaponWheelPresent || Vars.IsPaused) return;
-            float Threshold = Vars.Config.Controllers.Deadzone * 1.5f;
+            // a stick still pushed when a menu or the wheel closes must come back to the middle first
+            if (Vars.IsWeaponWheelPresent || Vars.IsPaused) { IterateLatched = true; return; }
+            // the turn stick's click slides, and a click can tilt the stick, so a slide never switches weapons and the
+            // stick must come back to the middle after it
+            if (Slide) { IterateLatched = true; return; }
+            // a firm push only, for the same reason
+            float Threshold = Mathf.Max(0.6f, Vars.Config.Controllers.Deadzone * 1.5f);
             // onUpdate fires every frame and the game takes a scroll every 0.1 s, so latch until the stick returns
             if (IterateLatched)
             {
@@ -460,7 +468,7 @@ namespace Plugin.Systems.Input
             if (Mathf.Abs(axis.y) > Threshold && Mathf.Abs(axis.y) > Mathf.Abs(axis.x))
             {
                 IterateLatched = true;
-                MouseScroll(axis.y > 0 ? -1 : 1);
+                MouseScroll(axis.y > 0 ? 1 : -1);
             }
         }
         // Presses or releases the change variation bind when the action changes.

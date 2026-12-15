@@ -65,7 +65,7 @@ Weapons appear from Level 1-1 on; Level 0-1 starts empty-handed.
 
 | Line | What it does |
 |---|---|
-| `inputtest` | Presses weapon slot, next weapon, shoot, jump and pause through the mod's SteamVR handlers and checks the game reacted. |
+| `inputtest` | Presses weapon slot, next weapon, the turn stick up and down, shoot, jump and pause through the mod's SteamVR handlers and checks the game reacted. |
 | `unfocused` | Put it first: brings the Windows taskbar to the front, so the checks after it run with the game window unfocused. |
 | `jumptest` | Jumps three times through the game's own jump and logs the height, walk speed and jump power. |
 | `punchtest` | Presses punch through the mod's handler with simulated hand speeds and counts the punches. |

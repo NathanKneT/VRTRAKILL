@@ -107,6 +107,15 @@
             },
             {
                "inputs" : {
+                  "position" : {
+                     "output" : "/actions/default/in/iterateweapon"
+                  }
+               },
+               "mode" : "joystick",
+               "path" : "/user/hand/right/input/joystick"
+            },
+            {
+               "inputs" : {
                   "click" : {
                      "output" : "/actions/default/in/altshoot"
                   }
