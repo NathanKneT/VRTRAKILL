@@ -341,8 +341,13 @@ namespace Plugin.Systems.VRCamera.Patches
             Vector3 intersection;
             PortalTravellerFlags portalTravellerFlags = PortalTravellerFlags.Player;
 
+            // a portal scene that is still being set up or torn down (level loads) has no native data yet: no portal then
+            bool Crossed;
+            try { Crossed = Scene.FindCrossedPortal(cc.transform.parent.position, t.transform.position, out portalHandle, out intersection); }
+            catch (System.NullReferenceException) { return; }
+
             // adapted from PortalManagerV2
-            if (Scene.FindCrossedPortal(cc.transform.parent.position, t.transform.position, out portalHandle, out intersection))
+            if (Crossed)
             {
                 Portal portalObject = Scene.GetPortalObject(portalHandle);
                 PortalTravellerFlags travelFlags = portalObject.GetTravelFlags(portalHandle.side);
