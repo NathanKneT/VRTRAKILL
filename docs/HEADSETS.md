@@ -13,6 +13,7 @@ VRTRAKILL runs through SteamVR (OpenVR) only. Every headset must reach the game 
 | Pico 4, Pico 4 Ultra with Steam Link | `pico_controller` | Configured, not tested | `bindings_pico_controller.json` |
 | Pico 4, Pico 4 Ultra with PICO Connect | `pico_controller` (not confirmed) | Best effort | `bindings_pico_controller.json` |
 | Pico 4, Pico 4 Ultra with Virtual Desktop | `oculus_touch` | As Quest Touch | `bindings_oculus_touch.json` |
+| Pico Neo 3 with PICO Connect or Virtual Desktop | as Pico 4 (not confirmed) | Best effort | as Pico 4 |
 | HTC Vive, Vive Pro / Vive wands | `vive_controller` | Configured, not tested | `bindings_vive_controller.json` |
 | Windows Mixed Reality / motion controllers | `holographic_controller` | Configured, not tested | `bindings_holographic_controller.json` |
 | HTC Vive Cosmos controllers | `vive_cosmos_controller` | Not supported | file is an empty stub |
@@ -67,11 +68,13 @@ VDXR (Virtual Desktop's OpenXR runtime) is not used. "Emulate Index controllers"
 1. Connect the Steam Frame to the PC and start SteamVR.
 2. Start ULTRAKILL from Steam.
 
-### Pico 4
+### Pico 4, Pico Neo 3
 1. Connect with Steam Link, PICO Connect or Virtual Desktop, and start SteamVR.
 2. Start ULTRAKILL from Steam.
 
 With Steam Link and PICO Connect the Pico layout applies; Virtual Desktop presents the Pico controllers as Touch controllers, so the Quest Touch layout applies. If a button does nothing with PICO Connect, connect through Steam Link or Virtual Desktop instead, and report it.
+
+Pico Neo 3 controllers have the same buttons as Pico 4, so the same layouts apply; nobody has reported a Neo 3 run yet. The mod only runs through SteamVR: the game must show up in SteamVR, not in a Pico app's own OpenXR runtime.
 
 ### Refresh rate
 The mod does not set or assume a refresh rate. Set 72, 80, 90 or 120 Hz in the Link, Virtual Desktop or Steam Link settings, or in SteamVR for PS VR2 and Index.

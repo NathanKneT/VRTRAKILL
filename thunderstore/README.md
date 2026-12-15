@@ -95,6 +95,8 @@ Maps for Index, Steam Frame, Vive and WMR, and the launch steps for each connect
 
 If the buttons act like an older version, pick the default layout again: SteamVR > Settings > Controllers > Manage Controller Bindings > ULTRAKILL > Default.
 
+VR buttons are set in that SteamVR screen, not in the game's Controls menu, which only listens to the keyboard, mouse and gamepad. SteamVR's gamepad mode is not supported: the mod gets no VR input from it.
+
 ## Settings
 
 Pause the game in the headset. A VR column next to the pause menu changes the main settings at once and saves them: a comfort preset (BEGINNER, STANDARD, ULTRAKILL), the streamer view, turn mode, turn speed, UI size, comfort vignette, screen flashes, smooth or instant gravity changes, HUD on the wrist or floating, rumble strength, height offset, recenter view, punch by swing or by button, left handed (takes effect after a restart), and the cheat menu (CHEATS).

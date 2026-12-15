@@ -222,6 +222,8 @@ Other problems:
 
 - Buttons do nothing: check that `BepInEx/LogOutput.log` says "VR buttons go to a virtual keyboard and mouse inside the game". If you turned on `Windows key presses`, click the ULTRAKILL window on your monitor so it has focus.
 - Buttons act like an old layout: SteamVR > Settings > Controllers > Manage Controller Bindings > ULTRAKILL > Default.
+- You want an action on another button: VR buttons are set in SteamVR, not in the game's Controls menu, which only listens to the keyboard, mouse and gamepad. SteamVR > Settings > Controllers > Manage Controller Bindings > ULTRAKILL > Custom > Edit. Actions with no button by default, like "Previous Weapon Variation", are in the list too.
+- No movement with SteamVR's gamepad mode: that mode makes the controllers act as a gamepad, so the mod gets no VR input. Use the normal mode.
 - Punches do not register: lower `Required speed to punch`, or set `Enable movement-based punching` to `false` to punch with the button alone.
 - A hand drifts or flies away (PS VR2): the headset's cameras lost the controller. The mod keeps that hand near you until it is found again. If it happens often, see the tracking tips in [docs/HEADSETS.md](docs/HEADSETS.md#known-issues).
 - You feel too tall or too short: stand or sit as you play and use "Recenter view" in the VR column of the pause menu (or press `H`), or change the height offset there.

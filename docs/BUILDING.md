@@ -108,6 +108,8 @@ pwsh tools/package.ps1 -ULTRAKILLDir "<game folder>"
 
 builds Release, downloads the BepInEx 5.4.23.5 x64 zip from the BepInEx GitHub release, checks its SHA-256, and writes `VRTRAKILL-<version>-full.zip`, `VRTRAKILL-<version>-modonly.zip`, `SHA256SUMS.txt` and `SHA256SUMS.txt.sig` to `artifacts/`. Both zips carry the one-click installer from `tools/installer/` at their root (`INSTALL VRTRAKILL.bat` and `UNINSTALL VRTRAKILL.bat`, which run `VRTRAKILL-install.ps1`, the latter with `-Uninstall`); `VRTRAKILL-install.ps1 -FindOnly` reports the game folder it would use without copying anything.
 
+[PCVR Mods Installer Hub](https://github.com/Mr-Nlce/PCVR-Mods-Installer-Hub) installs the newest `VRTRAKILL-<version>-full.zip` from our GitHub releases, and only if it has these 14 files: `winhttp.dll`, `doorstop_config.ini`, `BepInEx/core/BepInEx.dll` and `BepInEx.Preloader.dll`, `BepInEx/patchers/VRPatcher.dll`, `AssetsTools.NET.dll` and `classdata.tpk`, `BepInEx/plugins/VRTRAKILL/VRTRAKILL.dll` and `vrtrakillassetbundle`, and in `ULTRAKILL_Data/`: `Managed/Unity.XR.OpenVR.dll`, `Plugins/x86_64/XRSDKOpenVR.dll` and `openvr_api.dll`, `StreamingAssets/SteamVR/actions.json` and `UnitySubsystems/XRSDKOpenVR/UnitySubsystemsManifest.json`. Keep that zip name and these paths, or tell the hub's author before a release that changes them.
+
 `tools/sign-release.ps1` signs `SHA256SUMS.txt` with the release key, which is kept outside the repository (`%USERPROFILE%\.vrtrakill`, protected with Windows DPAPI). Use `-NoSign` for a local test build; the in-game updater does not install unsigned zips. `tools/backup-signing-key.ps1` backs the key up to 1Password and restores it on a new Windows profile (`-Restore`).
 
 ## Thunderstore package
