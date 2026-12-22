@@ -77,6 +77,7 @@ namespace Plugin.Systems.UI
             TR.sizeDelta = new Vector2(Width, Height); TR.anchoredPosition = new Vector2(0, -Gap); TR.localScale = Vector3.one;
             foreach (MonoBehaviour B in Title.GetComponents<MonoBehaviour>()) if (!(B is Graphic)) DestroyImmediate(B);
             Title.text = "VR"; Title.alignment = TextAlignmentOptions.Center;
+            Title.color = Color.white; // the button's text is black, for its white button; here it is on the dark menu
 
             for (int i = 0; i < Items.Count; i++)
             {
@@ -110,8 +111,8 @@ namespace Plugin.Systems.UI
             Credit.text = $"{PluginInfo.PLUGIN_NAME} {PluginInfo.PLUGIN_VERSION} by {PluginInfo.AUTHOR}\n{PluginInfo.REPO}\n{PluginInfo.BASED_ON}";
             // as written: the link and the names keep their case even if the button labels are set to capitals
             Credit.fontStyle &= ~(FontStyles.UpperCase | FontStyles.LowerCase | FontStyles.SmallCaps);
-            Credit.enableAutoSizing = true; Credit.fontSizeMax = Title.fontSize * .4f; Credit.fontSizeMin = Title.fontSize * .2f;
-            Color Dim = Title.color; Dim.a *= .6f; Credit.color = Dim;
+            Credit.enableAutoSizing = true; Credit.fontSizeMax = Title.fontSize * .6f; Credit.fontSizeMin = Title.fontSize * .2f;
+            Credit.color = new Color(1f, 1f, 1f, .6f);
             Credit.raycastTarget = false;
             Refresh();
             UIConverter.ConvertCanvas(Column.GetComponentInParent<Canvas>());

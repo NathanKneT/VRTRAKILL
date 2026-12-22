@@ -3,6 +3,7 @@
 ## 2.0.6
 
 - The VR column in the pause menu ends with the mod's version, who maintains it, where its source is and the mod it is based on, and the mod's first line in the log says the same, plus whether it is the GitHub or the Thunderstore build, so a report says which build it comes from.
+- The "VR" title above the settings in the main menu can be read: it was black on the dark menu.
 
 ## 2.0.5
 
