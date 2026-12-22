@@ -44,7 +44,7 @@ You need ULTRAKILL on Steam, build 22957324 (the current one), and SteamVR. The 
 1. Download `VRTRAKILL-<version>-full.zip` from the [Releases page](../../releases) and extract it anywhere (your Downloads folder is fine).
 2. Double-click `INSTALL VRTRAKILL.bat` in the extracted folder.
 
-Extract the zip before you run the installer: started from inside the zip, it closes at once and installs nothing. Windows may warn about an unknown publisher, because the file isn't signed. Choose Run, or More info and then Run anyway, or [install by hand](#by-hand).
+Extract the zip before you run the installer: from inside the zip, it can't install anything. Windows may warn about an unknown publisher, because the file isn't signed. Choose Run, or More info and then Run anyway, or [install by hand](#by-hand).
 
 The installer finds ULTRAKILL through Steam, on any drive, and copies the mod into the game folder; if it cannot find the game, it asks for the folder. Your VRTRAKILL settings are kept when you update. It changes nothing outside the game folder and downloads nothing; the steps are in `VRTRAKILL-install.ps1`, a plain text file next to it. Then play: start SteamVR first for VR, or just start ULTRAKILL to play flat ([VR or flat](#vr-or-flat)).
 

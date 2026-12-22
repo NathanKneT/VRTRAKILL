@@ -5,6 +5,7 @@
 - The VR column in the pause menu ends with the mod's version, who maintains it, where its source is and the mod it is based on, and the mod's first line in the log says the same, plus whether it is the GitHub or the Thunderstore build, so a report says which build it comes from.
 - When a game update breaks the mod, a message in the headset or on the monitor says so and where to get the new version.
 - The "VR" title above the settings in the main menu can be read: it was black on the dark menu.
+- The installer and the uninstaller say to extract the zip first when they are started from inside it. They used to close at once without a word.
 
 ## 2.0.5
 
