@@ -74,7 +74,7 @@ If you downgraded the game for an older VRTRAKILL, switch it back to the current
 | Headset | Status |
 |---|---|
 | PlayStation VR2 (PC adapter) | Played: my headset |
-| Meta Quest | Played: Quest Link, and players on Virtual Desktop and Steam Link (a Quest 3 among them) |
+| Meta Quest | Played by players, over Virtual Desktop and Steam Link (a Quest 3 among them) |
 | Steam Frame | Played by a player ([#7](https://github.com/NathanKneT/VRTRAKILL/issues/7)) |
 | Valve Index, Pico 4 and 4 Ultra, HTC Vive and Vive Pro, Windows Mixed Reality | Default layout, no player report yet. Testers wanted |
 | HTC Vive Cosmos controllers, Logitech VR Ink, hand tracking | Not supported |

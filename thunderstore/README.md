@@ -52,16 +52,13 @@ While VR is not running, a box at the top of the game window on your monitor say
 
 | Headset | Status |
 |---|---|
-| PlayStation VR2 (PC adapter) | Tested |
-| Meta Quest 2, 3, 3S, Pro | Tested |
-| Valve Index | Configured |
-| Steam Frame | Configured |
-| Pico 4, Pico 4 Ultra | Configured |
-| HTC Vive, Vive Pro | Configured |
-| Windows Mixed Reality | Configured |
+| PlayStation VR2 (PC adapter) | Played: my headset |
+| Meta Quest | Played by players, over Virtual Desktop and Steam Link (a Quest 3 among them) |
+| Steam Frame | Played by a player |
+| Valve Index, Pico 4 and 4 Ultra, HTC Vive and Vive Pro, Windows Mixed Reality | Default layout, no player report yet. Testers wanted |
 | HTC Vive Cosmos controllers, Logitech VR Ink, hand tracking | Not supported |
 
-"Tested" means it was played on hardware through SteamVR. "Configured" means the default layout covers every game action and was checked against the SteamVR driver's input profile, but nobody has played with it yet. Reports from players with these headsets are welcome.
+A default layout covers every game action and was checked against the SteamVR driver's input profile. If you play on a headset nobody has reported yet, tell me how it went on [GitHub](https://github.com/NathanKneT/VRTRAKILL/issues/new/choose), even if everything works.
 
 ## Controls
 
@@ -76,7 +73,7 @@ While VR is not running, a box at the top of the game window on your monitor say
 | Dash | (L) stick click | (L) stick click |
 | Shoot | (R) R2 | (R) trigger |
 | Alternate fire | (R) R1 | (R) grip |
-| Punch | (L) L2 | (L) trigger |
+| Punch | Hold (L) L2 and swing your fist | Hold (L) trigger and swing your fist |
 | Whiplash | (L) L1 | (L) grip |
 | Change fist (Feedbacker / Knuckleblaster) | (L) Square | (L) X |
 | Change weapon variation | (L) Triangle | (L) Y |
