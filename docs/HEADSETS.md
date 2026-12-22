@@ -9,7 +9,7 @@ VRTRAKILL runs through SteamVR (OpenVR) only. Every headset must reach the game 
 | PlayStation VR2 / PS VR2 Sense controllers | `playstation_vr2_sense` | Tested on hardware | `bindings_playstation_vr2_sense.json` |
 | Meta Quest 2, 3, 3S, Pro / Meta Quest Touch controllers (through SteamVR) | `oculus_touch` | Tested on hardware | `bindings_oculus_touch.json` |
 | Valve Index / Index controllers (also Virtual Desktop with "Emulate Index controllers") | `knuckles` | Configured, not tested | `bindings_knuckles.json` |
-| Steam Frame / Steam Frame controllers | `frame_controller` | Configured, not tested | `bindings_frame_controller.json` |
+| Steam Frame / Steam Frame controllers | `frame_controller` | Played by a player ([#7](https://github.com/NathanKneT/VRTRAKILL/issues/7)) | `bindings_frame_controller.json` |
 | Pico 4, Pico 4 Ultra with Steam Link | `pico_controller` | Configured, not tested | `bindings_pico_controller.json` |
 | Pico 4, Pico 4 Ultra with PICO Connect | `pico_controller` (not confirmed) | Best effort | `bindings_pico_controller.json` |
 | Pico 4, Pico 4 Ultra with Virtual Desktop | `oculus_touch` | As Quest Touch | `bindings_oculus_touch.json` |
@@ -44,7 +44,7 @@ The game's prompts ("press ... to jump", the tutorial, hints) name the button of
 4. Start SteamVR on the PC. Keep it running.
 5. Start ULTRAKILL from Steam.
 
-Air Link (the same steps over Wi-Fi), Virtual Desktop and Steam Link below are not tested with this mod.
+Players use Virtual Desktop and Steam Link below with this mod ([#1](https://github.com/NathanKneT/VRTRAKILL/issues/1), [#2](https://github.com/NathanKneT/VRTRAKILL/issues/2)). Air Link (the same steps over Wi-Fi) has no report yet.
 
 The game uses OpenVR, so it always goes through SteamVR, even if Meta is the active OpenXR runtime.
 
@@ -123,7 +123,7 @@ If the buttons still act like an older version, reset SteamVR to the default bin
 
 ## Known issues
 
-- PS VR2 and Quest are tested on hardware. Index, Steam Frame, Pico, Vive and WMR bindings are checked against driver input profiles only.
+- PS VR2 and Quest are tested on hardware, and a player plays on Steam Frame. Index, Pico, Vive and WMR bindings are checked against driver input profiles only: reports from players with them are welcome.
 - PS VR2 controller drift: the headset finds each Sense controller by its light ring, timed over Bluetooth. Losses come with a weak Bluetooth link (Bluetooth headphones on the same adapter, an antenna behind the PC, 2.4 GHz dongles next to it), hands held low or close to the face, and see-through mode. Use wired headphones in VR, put the Bluetooth antenna in view of the play area, run "Check Bluetooth Connection Quality" in the PlayStation VR2 App, and start each session standing in the middle of the play area. While the cameras have lost a controller, the mod keeps its hand near you and keeps its rotation live.
 - PS VR2 adaptive triggers: Sony's PC driver does not use them. With the [PSVR2 Toolkit](https://github.com/BnuuySolutions/PSVR2Toolkit) installed, the mod gives each weapon its own trigger effect (connection on port 3364, logged as "PSVR2 Toolkit: connected"). Without the Toolkit the triggers stay as they are.
 - PS VR2 eye tracking: with the PSVR2 Toolkit and "Parry aim" on "Eyes" (the default), parried projectiles go where your eyes look. The first gaze is logged as "Eye tracking: gaze received", and the first eye-aimed parries as "Parry aimed by the eyes". Without a gaze the parry follows the head. Calibrate the eye tracking for the Toolkit first (for example with PSVR2EyeTrackingCalibration).
