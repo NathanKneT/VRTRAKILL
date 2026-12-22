@@ -24,10 +24,23 @@ namespace Plugin
         // PreInitialize creates new action objects; a second call orphans the ones already handed out
         private static bool ActionsPreInitialized;
 
-        // Loads the config, applies the patches, starts the scene worker, then starts VR init.
+        // Starts the mod. A game update that removed a type the mod is built on can stop it before anything of it runs, and
+        // the runtime throws at the first call: this method uses no game type, so the player still gets a message.
         public void Awake()
         {
             Log = Logger;
+            try { StartMod(); }
+            catch (Exception e)
+            {
+                Log.LogError("VRTRAKILL could not start: " + e);
+                // once the status overlay is there, it says what is wrong
+                if (!StartupStatus.Installed) FlatNotice.Show(StartupStatus.NotWorking);
+            }
+        }
+
+        // Loads the config, applies the patches, starts the scene worker, then starts VR init.
+        private void StartMod()
+        {
             // first, so every log says which build it comes from, flat or VR
 #if THUNDERSTORE
             const string Build = "Thunderstore";
@@ -55,7 +68,8 @@ namespace Plugin
                 {
                     Log.LogMessage("SteamVR is not running, so the game runs flat (\"Start in VR\": \"Auto\"); VRTRAKILL changes nothing. "
                         + "To play in VR, start SteamVR first, or set \"Start in VR\" to \"Always\" in VRTRAKILL_Config.json.");
-                    FlatNotice.Show();
+                    string Failure = StartupStatus.PatcherFailure();
+                    FlatNotice.Show(FlatNotice.NoSteamVR + (Failure == null ? "" : "\n\n" + Failure));
                     return;
                 }
             }
@@ -74,6 +88,7 @@ namespace Plugin
             catch (Exception e) { Log.LogError("VRTRAKILL startup status overlay failed: " + e); }
             try { Prefs.ConfigMaster.Init(); }
             catch (Exception e) { Log.LogError("VRTRAKILL config setup failed: " + e); }
+            StartupStatus.MostPatchesFailed = true; // until PatchStuff has counted them: it can throw before its first patch
             try { PatchStuff(); }
             catch (Exception e) { Log.LogError("VRTRAKILL patching failed: " + e); }
             try { SceneWorker.Init(host); }
@@ -83,7 +98,9 @@ namespace Plugin
             // the Thunderstore build makes no network request: the mod manager updates the mod
             Log.LogInfo("Thunderstore build: no update check; your mod manager updates VRTRAKILL.");
 #else
-            Systems.Updates.UpdateService.Begin(host); // background update check; never throws
+            // background update check
+            try { Systems.Updates.UpdateService.Begin(host); }
+            catch (Exception e) { Log.LogError("VRTRAKILL update check failed: " + e); }
 #endif
 
             // first try now, before the first scene, like before: when SteamVR is up with a headset the probe answers at
@@ -253,8 +270,10 @@ namespace Plugin
                 Systems.DevTestHooks.OnVRStarted();
                 StartupStatus.ReportRunning();
                 if (VRAttempt > 1) Log.LogMessage($"VR started on try {VRAttempt}.");
-                string warning = StartupStatus.HeadsetWarning();
-                if (warning != null) ModHost.Instance.StartCoroutine(Systems.Updates.UpdateNotice.ShowOnMainMenu(warning, 130));
+                string warning = StartupStatus.Problem();
+                // with most patches missing only the monitor says it: looking for the main menu crashed the game's Mono runtime
+                // when the game type under it was gone
+                if (warning != null && !StartupStatus.MostPatchesFailed) ModHost.Instance.StartCoroutine(Systems.Updates.UpdateNotice.ShowOnMainMenu(warning, 110));
                 return;
             }
             RetryLater();
@@ -309,9 +328,12 @@ namespace Plugin
                 Namespaces = Namespaces.ToArray(),
                 Types = Types.ToArray(),
                 Log = Vars.Log,
+                BeforePatch = Systems.DevTestHooks.PatchFailure(),
             };
             patcher.PatchAll();
             StartupStatus.PatchProblems += patcher.Failures;
+            // not "none applied": two patches of SteamVR's and Unity's own code apply whatever the game became
+            StartupStatus.MostPatchesFailed = patcher.Failures > patcher.Applied;
             if (patcher.Failures > 0) Log.LogError($"{patcher.Failures} patch type(s) failed to apply; the game may have been updated.");
         }
 

@@ -130,7 +130,7 @@ Every setting, the comfort presets and the config file (`BepInEx/plugins/VRTRAKI
 
 ## Troubleshooting
 
-While VR is not running, a box at the top of the game window on your monitor says why:
+While VR is not running, a box at the top of the game window on your monitor says why. If a game update broke something, the monitor says so while VR runs too, and most of the time the main menu in the headset:
 
 - "SteamVR was not running, so ULTRAKILL started without VR": with `"Start in VR"` on `"Auto"` (the default) the game starts flat when SteamVR is not running. Start SteamVR first, then the game. To have the game start SteamVR itself instead, set `"Start in VR"` to `"Always"`.
 - "SteamVR is not running" (with `"Always"`): start SteamVR (PS VR2: start the PlayStation VR2 App). If SteamVR is not running when the game starts, the game starts it itself, like any VR game.
@@ -139,6 +139,8 @@ While VR is not running, a box at the top of the game window on your monitor say
 - "SteamVR is not answering": SteamVR is stuck, often on "Unexpected SteamVR Error" because the headset is not connected. Connect and turn on the headset, then restart SteamVR; the game keeps waiting.
 - "SteamVR does not see a headset": turn the headset on. For PS VR2, start the PlayStation VR2 App and wait until it shows the headset as connected.
 - "ULTRAKILL was updated (build ...)": the game build is not the one this release was tested on. The mod still starts, but some VR features may not work.
+- "Some VR features do not work with this version of ULTRAKILL", "VRTRAKILL does not work with this version of ULTRAKILL", "could not set up VR in this version of ULTRAKILL": a game update changed something this release needs. Look for a newer one on the [releases page](https://github.com/NathanKneT/VRTRAKILL/releases/latest).
+- "VRTRAKILL could not change some game files": close other programs that use the ULTRAKILL folder and start the game again. If it stays, check that the folder is not read-only and that the disk is not full.
 
 VR starts by itself as soon as SteamVR sees the headset; you do not need to restart the game.
 

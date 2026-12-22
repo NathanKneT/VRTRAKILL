@@ -220,6 +220,7 @@
     <Compile Include="Systems\UI\VRSettingsMenu.cs" />
     <Compile Include="Systems\VRCamera\ComfortVignette.cs" />
     <Compile Include="Systems\VRCamera\StreamerView.cs" />
+    <Compile Include="Systems\VRCamera\HeadsetMirror.cs" />
     <Compile Include="Systems\VRCamera\StreamerOverlay.cs" />
     <Compile Include="Systems\VRCamera\FramePacing.cs" />
     <Compile Include="Systems\UI\Patches\TutorialTextP.cs" />
@@ -276,6 +277,7 @@
     <Compile Include="Preferences\UKBindings.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="..\Shared\AIDisclosure.cs" Link="Properties\AIDisclosure.cs" />
+    <Compile Include="..\Shared\PatcherStatus.cs" Link="Shared\PatcherStatus.cs" />
     <Compile Include="Systems\Arms\VRArmController.cs" />
     <Compile Include="Systems\Arms\VRArmControllerBase.cs" />
     <Compile Include="Systems\Arms\VRArmTransformer.cs" />

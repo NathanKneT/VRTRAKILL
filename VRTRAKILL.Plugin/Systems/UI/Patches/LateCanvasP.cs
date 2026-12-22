@@ -33,7 +33,7 @@ namespace Plugin.Systems.UI.Patches
             foreach (Canvas C in Pending)
             {
                 if (C == null || !C.isRootCanvas) continue;
-                if (C.GetComponent<VRCamera.MonitorOnly>() != null) continue; // the streamer view's monitor canvas
+                if (C.GetComponent<VRCamera.MonitorOnly>() != null) continue; // a canvas for the monitor only
                 // a menu kept across scenes was converted before: give it this scene's laser camera back
                 if (C.GetComponent<UICanvas>() != null) { if (C.worldCamera == null) C.worldCamera = UIConverter.UIEventCamera; continue; }
                 if (C.renderMode != RenderMode.ScreenSpaceOverlay) continue;

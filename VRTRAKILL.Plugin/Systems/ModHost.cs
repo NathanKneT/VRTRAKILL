@@ -22,9 +22,14 @@ namespace Plugin.Systems
             // the triggers must be freed however the game ends: also when it is closed from SteamVR or Windows
             Application.quitting += () => { try { Feedback.AdaptiveTriggers.Shutdown(); } catch { } };
             System.AppDomain.CurrentDomain.ProcessExit += (s, e) => { try { Feedback.AdaptiveTriggers.Shutdown(); } catch { } };
-            VRCamera.StreamerView.Create(go);
+            // it uses the game's HUD types: when an update removed one, the rest of the mod still starts
+            try { CreateStreamerView(go); }
+            catch (System.Exception e) { Plugin.Log.LogError("The streamer view could not be made: " + e); }
             return Instance;
         }
+        // apart from Create, which the runtime could not even enter with one of those types gone
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void CreateStreamerView(GameObject go) => VRCamera.StreamerView.Create(go);
 
         // The game filters Unity exceptions out of its log (the plugin sets filterLogType to Warning), so an exception in
         // the VR start loop would stop it silently; log the first few of each step to BepInEx's log instead. Each step

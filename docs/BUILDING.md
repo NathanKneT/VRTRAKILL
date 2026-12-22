@@ -83,6 +83,7 @@ Weapons appear from Level 1-1 on; Level 0-1 starts empty-handed.
 | `pausedump` | Logs the pause menu's object tree. |
 | `wristview` | Raises the arm hand like reading a watch, for a capture of the wrist HUD. |
 | `weaponview` | Holds each weapon family for 4 s at a fixed hand pose, for captures. |
+| `failcamera`, `failpatches`, `failpatcher` | Act out a game update the mod cannot handle: the camera patches fail, every patch fails, or the game file patcher fails. Check the message on the monitor and, except with `failpatches`, in the main menu. The first line can stay empty. |
 
 The view checks log a line such as `Weapon view: <name>` when the headset window is ready to capture. With `Left handed` on, the hand poses are mirrored.
 

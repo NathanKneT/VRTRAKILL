@@ -193,7 +193,7 @@ namespace Plugin.Systems.VRCamera
         {
             bool Show = StreamerView.Showing;
             if (Canvas.enabled != Show) Canvas.enabled = Show;
-            SetMirror(!Show);
+            HeadsetMirror.Hide("streamer view", Show);
             if (!Show) return;
             Picture.texture = StreamerView.Picture;
             Letterbox();
@@ -299,26 +299,6 @@ namespace Plugin.Systems.VRCamera
         {
             if (Label != Shown) { Shown = Label; Changed = Now; }
             return Mathf.Clamp01(1f - (Now - Changed - 1.5f) / .4f);
-        }
-
-        // The OpenVR plugin copies the headset's right eye onto the window after the overlay canvases are drawn, so the
-        // window showed only that mirror: the picture, HUD and overlays were drawn and then covered. While the streamer
-        // view shows, the plugin's own mirror (OpenVRSettings.MirrorView) is off; it comes back when the view is turned
-        // off. (Unity's XRSettings.gameViewRenderMode is not the plugin's switch: setting it to None instead made Unity
-        // draw this canvas into the right eye, where the PS VR2 tester saw the gaze ring.)
-        private bool MirrorOff; private Unity.XR.OpenVR.OpenVRSettings.MirrorViewModes SavedMirror;
-        private void SetMirror(bool Mirror)
-        {
-            if (Mirror == !MirrorOff) return;
-            try
-            {
-                Unity.XR.OpenVR.OpenVRSettings Settings = Unity.XR.OpenVR.OpenVRSettings.GetSettings();
-                if (Settings == null) return;
-                if (!Mirror) { SavedMirror = Settings.GetMirrorViewMode(); Settings.SetMirrorViewMode(Unity.XR.OpenVR.OpenVRSettings.MirrorViewModes.None); }
-                else Settings.SetMirrorViewMode(SavedMirror);
-            }
-            catch (System.Exception E) { Vars.Log.LogWarning("Streamer screen: the headset mirror setting could not be changed: " + E.Message); }
-            MirrorOff = !Mirror;
         }
 
         // The largest 16:9 rectangle that fits the canvas, centred. (An AspectRatioFitter sized it from the wrong parent

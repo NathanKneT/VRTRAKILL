@@ -25,6 +25,15 @@ namespace Plugin.Systems
             catch (Exception) { return false; }
         }
 
+        // Lines that act out a game update the mod cannot handle, to see its messages: "failcamera" makes the camera patches
+        // fail, "failpatches" all of them. "failpatcher" acts as if VRPatcher had failed (StartupStatus.PatcherFailure).
+        public static Action<Type> PatchFailure()
+        {
+            bool All = Requested("failpatches");
+            if (!All && !Requested("failcamera")) return null;
+            return T => { if (All || T.Namespace == typeof(VRCamera.Patches.A).Namespace) throw new InvalidOperationException("Test hook: this patch fails."); };
+        }
+
         public static void OnVRStarted()
         {
             if (Done) return;

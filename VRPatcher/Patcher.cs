@@ -31,8 +31,21 @@ namespace VRPatcher
         public static void Finish() => UpdateApplier.Run();
 #endif
 
-        // Finds the game data folder, installs the shipped game files and patches globalgamemanagers before the game loads.
+        // Runs the patcher; a failure is left for the plugin, which shows it (StartupStatus), and BepInEx logs it.
         public static void Initialize()
+        {
+            try { Run(); }
+            catch (Exception e)
+            {
+                // a plain IOException is a file in use; its subclasses are a missing file or one that ends too early: another game
+                bool Busy = e is UnauthorizedAccessException || e.GetType() == typeof(IOException);
+                VRTRAKILL.PatcherStatus.Problem = Busy ? VRTRAKILL.PatcherStatus.FilesBusy : VRTRAKILL.PatcherStatus.GameChanged;
+                throw;
+            }
+        }
+
+        // Finds the game data folder, installs the shipped game files and patches globalgamemanagers before the game loads.
+        private static void Run()
         {
             string InstallerPath = Assembly.GetExecutingAssembly().Location,
                    GameExePath = Process.GetCurrentProcess().MainModule.FileName,
@@ -64,7 +77,10 @@ namespace VRPatcher
             GameFileSyncResult result = SyncGameFiles(PayloadDataPath, DataPath);
             Console.WriteLine($"Game files: {result.Copied} copied, {result.Unchanged} already up to date, {result.Failed} failed.");
             if (result.Failed > 0)
+            {
                 Console.WriteLine("Some game files could not be copied. Close other programs that use the ULTRAKILL folder, then start the game again.");
+                VRTRAKILL.PatcherStatus.Problem = VRTRAKILL.PatcherStatus.FilesBusy;
+            }
             if (!result.SubsystemsChanged)
                 return;
 

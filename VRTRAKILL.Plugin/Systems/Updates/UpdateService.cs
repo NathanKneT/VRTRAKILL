@@ -19,7 +19,7 @@ namespace Plugin.Systems.Updates
         private const float StartDelaySeconds = 5f;
         private static bool Started;
 
-        // Starts the background update check unless it already ran or "Auto update" is Off; never throws.
+        // Starts the background update check unless it already ran or "Auto update" is Off.
         public static void Begin(MonoBehaviour host)
         {
             try

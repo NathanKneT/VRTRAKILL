@@ -5,20 +5,22 @@ namespace Plugin.Systems
     // When "Start in VR" is "Auto" and SteamVR was not running, the game starts flat with nothing of the mod applied.
     // This box at the top of the monitor says so for the first 20 seconds, and how to get VR, so a player who meant to
     // play in VR is not left with a plain flat game and no idea why. It names SteamVR only, which every headset uses.
+    // It also says when the mod could not start at all (Plugin.Awake), so it must not use any game type.
     internal sealed class FlatNotice : MonoBehaviour
     {
         private const float Seconds = 20f, FadeSeconds = 2f;
-        private const string Text = "VRTRAKILL: SteamVR was not running, so ULTRAKILL started without VR.\n"
-                                  + "To play in VR, start SteamVR first, then ULTRAKILL.";
+        public const string NoSteamVR = "VRTRAKILL: SteamVR was not running, so ULTRAKILL started without VR.\n"
+                                      + "To play in VR, start SteamVR first, then ULTRAKILL.";
+        private string Text;
         private float ShownAt = -1f;
         private GUIStyle Style;
 
-        public static void Show()
+        public static void Show(string text)
         {
             // hidden like ModHost, so the game's cleanup of objects kept across scenes does not find it
             GameObject G = new GameObject("VRTRAKILL Flat Notice") { hideFlags = HideFlags.HideAndDontSave };
             DontDestroyOnLoad(G);
-            G.AddComponent<FlatNotice>();
+            G.AddComponent<FlatNotice>().Text = text;
         }
 
         private void OnGUI()

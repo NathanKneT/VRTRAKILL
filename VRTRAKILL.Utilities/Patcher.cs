@@ -22,6 +22,10 @@ namespace VRTRAKILL.Utilities
         public BepInEx.Logging.ManualLogSource Log { get; set; }
         // Patch types that threw while patching (usually a game update renamed or removed the target).
         public int Failures { get; private set; }
+        // Patch types that applied.
+        public int Applied { get; private set; }
+        // Runs before each patch type; one that throws makes the type fail (test hook).
+        public Action<Type> BeforePatch { get; set; }
 
         // Creates a patcher that applies every patch Harmony finds.
         public Patcher(Harmony _Harmony) { Harmony = _Harmony; }
@@ -114,7 +118,7 @@ namespace VRTRAKILL.Utilities
         public void Patch(Type[] _T)
         {
             foreach (Type T in _T)
-                try { Harmony.PatchAll(T); }
+                try { BeforePatch?.Invoke(T); Harmony.PatchAll(T); Applied++; }
                 catch (Exception E) { Failures++; Log.LogError($"Patching {T.FullName} failed: {E}"); }
         }
 

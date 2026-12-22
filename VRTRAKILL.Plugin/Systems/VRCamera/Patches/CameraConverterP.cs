@@ -124,7 +124,14 @@ namespace Plugin.Systems.VRCamera.Patches
             PortalAwareSetTransformFromBody(leftEye.transform, Left, __instance.transform.rotation, false, Push);
             PortalAwareSetTransformFromBody(rightEye.transform, Right, __instance.transform.rotation, false, Push);
             PlaceUICamera(__instance, (Left + Right) * .5f, Push);
-            EyesPlacedFrame = Time.frameCount; EyesThroughPortals = true;
+            EyesPlaced(true);
+        }
+        // Called by the code that has just placed the eyes for this frame.
+        public static void EyesPlaced(bool ThroughPortals)
+        {
+            EyesPlacedFrame = Time.frameCount; EyesThroughPortals = ThroughPortals;
+            // the eyes are also placed, with no head to follow, in the flat game that waits for SteamVR
+            if (StartupStatus.State == StartupStatus.VRState.Running) StartupStatus.ViewPlaced = true;
         }
 
         // ---- UI camera ----
