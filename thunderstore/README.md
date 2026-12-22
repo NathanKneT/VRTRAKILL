@@ -1,6 +1,6 @@
 # VRTRAKILL
 
-Play ULTRAKILL in VR, through SteamVR. You aim with your hands, punch by swinging your fist, throw the whiplash from your other hand and read your health on your wrist. Version 2.0.5.
+Play ULTRAKILL in VR, through SteamVR. You aim with your hands, punch by swinging your fist, throw the whiplash from your other hand and read your health on your wrist. Version 2.0.6.
 
 Maintained by NathanKneT. Source, bug reports and the full guide are on [GitHub](https://github.com/NathanKneT/VRTRAKILL). If you like the mod, a star there helps other people find it.
 

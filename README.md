@@ -1,6 +1,6 @@
 # VRTRAKILL
 
-[![Version 2.0.5](https://img.shields.io/badge/version-2.0.5-blue)](https://github.com/NathanKneT/VRTRAKILL/releases/latest)
+[![Version 2.0.6](https://img.shields.io/badge/version-2.0.6-blue)](https://github.com/NathanKneT/VRTRAKILL/releases/latest)
 [![On Thunderstore](https://img.shields.io/badge/Thunderstore-VRTRAKILL-23FFB0)](https://thunderstore.io/c/ultrakill/p/NathanKneT/VRTRAKILL/)
 
 Play ULTRAKILL in VR on the current Steam version. No downgrade needed.
