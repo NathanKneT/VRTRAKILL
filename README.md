@@ -11,7 +11,7 @@ Play ULTRAKILL in VR on the current Steam version. No downgrade needed.
 
 You aim with your hands, punch by swinging your fist, throw coins for real and read your health on your wrist. It runs through SteamVR. I play on PS VR2, and players have run it on Quest 3 and the Steam Frame.
 
-Still an early version. If something breaks, open an [issue](https://github.com/NathanKneT/VRTRAKILL/issues). If you like it, a star helps other people find it.
+Still an early version. If something breaks, open an [issue](https://github.com/NathanKneT/VRTRAKILL/issues). If you like it, a star helps other people find it. My other VR mods are on [my GitHub profile](https://github.com/NathanKneT).
 
 | | |
 |---|---|
