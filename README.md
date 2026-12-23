@@ -7,7 +7,7 @@ Play ULTRAKILL in VR on the current Steam version. No downgrade needed.
 
 ![Shooting a crowd of husks in VR while the style rank climbs to SSShitstorm (streamer view)](docs/images/combat.gif)
 
-**Install:** download the [latest full zip](https://github.com/NathanKneT/VRTRAKILL/releases/latest), extract it anywhere, double-click `INSTALL VRTRAKILL.bat`, then start SteamVR and the game. It's also [on Thunderstore](https://thunderstore.io/c/ultrakill/p/NathanKneT/VRTRAKILL/) for r2modman and Gale.
+**Install:** download the [latest full zip](https://github.com/NathanKneT/VRTRAKILL/releases/latest), extract it anywhere, double-click `INSTALL VRTRAKILL.bat`, then start SteamVR and the game. It's also [on Thunderstore](https://thunderstore.io/c/ultrakill/p/NathanKneT/VRTRAKILL/) for r2modman and Gale. There's also a [1-minute video](https://youtu.be/ZgKfePrmWSs).
 
 You aim with your hands, punch by swinging your fist, throw coins for real and read your health on your wrist. It runs through SteamVR. I play on PS VR2, and players have run it on Quest 3 and the Steam Frame.
 
