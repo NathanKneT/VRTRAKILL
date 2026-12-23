@@ -54,9 +54,9 @@ VRTRAKILL is [on Thunderstore](https://thunderstore.io/c/ultrakill/p/NathanKneT/
 
 ### By hand
 
-Get the latest release from the [Releases page](../../releases). There are two zips (both also work with the one-click installer):
+Get the latest release from the [Releases page](../../releases). There are two zips:
 
-- `VRTRAKILL-<version>-full.zip`: the mod plus BepInEx 5.4.23.5 (x64). Use this one if you have never installed BepInEx.
+- `VRTRAKILL-<version>-full.zip`: the mod plus BepInEx 5.4.23.5 (x64) and the one-click installer. Use this one if you have never installed BepInEx.
 - `VRTRAKILL-<version>-modonly.zip`: the mod only, for players who already have BepInEx 5.4.23.5.
 
 1. Close ULTRAKILL.
@@ -163,7 +163,7 @@ Open an [issue](../../issues/new/choose) with the mod and game versions, your he
 
 ## Updating
 
-Double-click `INSTALL VRTRAKILL.bat` from the new zip, extract the new zip over the old install, or update in your mod manager. Your settings are kept, except when a mod manager updates from 2.0.5 or older (see [thunderstore/README.md](thunderstore/README.md#settings)). Files from older versions can stay. If SteamVR keeps an old layout, pick the default layout again (see [Controls](#controls)).
+Double-click `INSTALL VRTRAKILL.bat` from the new full zip, extract the new zip over the old install, or update in your mod manager. Your settings are kept, except when a mod manager updates from 2.0.5 or older (see [thunderstore/README.md](thunderstore/README.md#settings)). Files from older versions can stay. If SteamVR keeps an old layout, pick the default layout again (see [Controls](#controls)).
 
 Once per game start, the mod asks GitHub whether a newer VRTRAKILL release exists and shows a notice in the main menu if so. It sends one plain request with no personal data, and downloads nothing unless you set `"Auto update"` to `"Download"`; `"Off"` turns the check off. What the check sends and how a signed update is installed are in [docs/UPDATER.md](docs/UPDATER.md). The Thunderstore version has no update check at all: the mod manager updates it.
 
@@ -181,7 +181,7 @@ A flat start applies nothing of the mod: no patches and no SteamVR, as if it wer
 
 ## Uninstall
 
-In one click: double-click `UNINSTALL VRTRAKILL.bat` from the release zip and answer Y. It removes the mod and its settings, puts back the game's original `globalgamemanagers` (while it is still the one the mod patched), and removes BepInEx only if no other mod uses it.
+In one click: double-click `UNINSTALL VRTRAKILL.bat` from the full zip and answer Y. It removes the mod and its settings, puts back the game's original `globalgamemanagers` (while it is still the one the mod patched), and removes BepInEx only if no other mod uses it.
 
 By hand:
 

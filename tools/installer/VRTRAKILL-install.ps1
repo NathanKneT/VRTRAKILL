@@ -7,7 +7,7 @@
 #     the folder. -GameDir skips the search.
 #  2. Waits for ULTRAKILL to be closed.
 #  3. Copies every file of the zip into the game folder, except the installer files. Your settings are kept: the zip has no
-#     VRTRAKILL_Config.json (the mod makes it and adds new settings to it by itself).
+#     VRTRAKILL_Config.json (the mod makes it and adds new settings to it by itself), and an existing BepInEx.cfg stays.
 # It changes nothing outside the game folder and downloads nothing. -FindOnly only reports the folder it would use.
 #
 # With -Uninstall (run by "UNINSTALL VRTRAKILL.bat") it asks first, then removes the mod from the game folder:
@@ -159,6 +159,7 @@ try {
         # a settings file here comes from an older zip extracted into the same folder
         if ($Installer -contains $relative -or $Settings -contains $relative) { continue }
         $target = Join-Path $GameDir $relative
+        if ($relative -eq 'BepInEx\config\BepInEx.cfg' -and (Test-Path $target)) { continue }
         $folder = Split-Path $target -Parent
         if (-not (Test-Path $folder)) { New-Item -ItemType Directory -Force $folder | Out-Null }
         Copy-Item $file.FullName $target -Force
@@ -167,7 +168,7 @@ try {
     $kept = $Settings | Where-Object { Test-Path (Join-Path $GameDir $_) }
     Say "Installed: $copied files copied into $GameDir$(if ($kept) { ", your VRTRAKILL settings kept" })." 'Green'
     if (-not (Test-Path (Join-Path $GameDir 'BepInEx\core\BepInEx.dll'))) {
-        Say 'BepInEx 5 is not in the game folder, and the mod needs it: this is the mod-only zip. Use VRTRAKILL-<version>-full.zip instead.' 'Red'
+        Say 'BepInEx 5 is not in the game folder, and the mod needs it. Extract VRTRAKILL-<version>-full.zip again: some of its files are missing, an antivirus may have removed them.' 'Red'
         Finish 1
     }
     Say ''

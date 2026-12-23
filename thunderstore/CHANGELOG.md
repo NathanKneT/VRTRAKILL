@@ -8,6 +8,8 @@
 - The installer and the uninstaller say to extract the zip first when they are started from inside it. They used to close at once without a word.
 - Updates in a mod manager keep your settings: the file is now `BepInEx/config/VRTRAKILL_Config.json`. Coming from 2.0.5 or older, copy the old file there before you update, or this update still resets them. With a zip install, the mod moves the file by itself.
 - If the mod cannot read your settings file, changing a setting in the headset no longer erases it: it is kept as a `.bak`.
+- GitHub version: with `"Auto update"` on `"Download"`, the updater no longer refuses every update. The installer files in the mod-only zip were the reason, so they are now in the full zip only.
+- The installer keeps an existing `BepInEx.cfg`.
 
 ## 2.0.5
 

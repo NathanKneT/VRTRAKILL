@@ -1,5 +1,5 @@
 # Builds Release and writes the release zips:
-#   VRTRAKILL-<ver>-full.zip     mod + BepInEx 5.4.23.5 x64
+#   VRTRAKILL-<ver>-full.zip     mod + BepInEx 5.4.23.5 x64 + the one-click installer
 #   VRTRAKILL-<ver>-modonly.zip  mod only
 #   SHA256SUMS.txt, SHA256SUMS.txt.sig (tools/sign-release.ps1; -NoSign skips it for local test builds)
 # The zip root is the ULTRAKILL game folder.
@@ -65,10 +65,6 @@ Copy-Item (Join-Path $Repo 'bin\VRTRAKILL.Utilities.dll') $PluginDir
 Copy-Item (Join-Path $Repo 'bin\Release\CopyTo\ULTRAKILL\BepInEx\patchers\VRPatcher.dll') (Join-Path $Mod 'BepInEx\patchers')
 Copy-Item (Join-Path $Repo 'LICENSE.md') $PluginDir
 Copy-Item (Join-Path $Repo 'THIRD_PARTY_NOTICES.md') $PluginDir
-# the one-click installer at the zip root (double-click INSTALL VRTRAKILL.bat): finds the game through Steam and copies the rest
-Copy-Item (Join-Path $PSScriptRoot 'installer\INSTALL VRTRAKILL.bat') $Mod
-Copy-Item (Join-Path $PSScriptRoot 'installer\UNINSTALL VRTRAKILL.bat') $Mod
-Copy-Item (Join-Path $PSScriptRoot 'installer\VRTRAKILL-install.ps1') $Mod
 
 # full: the BepInEx release zip, then the mod and BepInEx.cfg on top
 $Cache = Join-Path $Repo 'artifacts\cache'
@@ -83,6 +79,18 @@ if ($hash -ne $BepInExSha256) { throw "BepInEx zip SHA256 is $hash, expected $Be
 Expand-Archive $BepInExZip $Full
 Copy-Tree $Mod $Full
 Copy-Tree (Join-Path $Payload 'BepInEx\config') (Join-Path $Full 'BepInEx\config')
+# the one-click installer at the zip root (double-click INSTALL VRTRAKILL.bat): finds the game through Steam and copies the rest
+Copy-Item (Join-Path $PSScriptRoot 'installer\INSTALL VRTRAKILL.bat') $Full
+Copy-Item (Join-Path $PSScriptRoot 'installer\UNINSTALL VRTRAKILL.bat') $Full
+Copy-Item (Join-Path $PSScriptRoot 'installer\VRTRAKILL-install.ps1') $Full
+
+# the updater in the released versions (AllowedPrefixes in Shared/Updates/UpdateLayout.cs) refuses a mod-only zip with any file elsewhere
+$UpdaterFolders = 'BepInEx/plugins/VRTRAKILL/', 'BepInEx/patchers/', 'ULTRAKILL_Data/Managed/', 'ULTRAKILL_Data/Plugins/x86_64/', 'ULTRAKILL_Data/StreamingAssets/SteamVR/', 'ULTRAKILL_Data/UnitySubsystems/'
+$outside = foreach ($file in Get-ChildItem $Mod -Recurse -File -Force) {
+    $rel = $file.FullName.Substring($Mod.Length + 1).Replace('\', '/')
+    if (-not ($UpdaterFolders | Where-Object { $rel.StartsWith($_, 'OrdinalIgnoreCase') })) { $rel }
+}
+if ($outside) { throw "The updater would refuse the mod-only zip because of: $($outside -join ', ')" }
 
 foreach ($dir in $Mod, $Full) {
     # the mod makes its settings file itself; one in a zip would replace the player's
