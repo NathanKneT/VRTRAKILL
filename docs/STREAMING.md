@@ -26,7 +26,7 @@ None of this is drawn in the headset.
 
 ## Settings
 
-In the "Streamer view" section of `BepInEx/plugins/VRTRAKILL/VRTRAKILL_Config.json` (close the game first):
+In the "Streamer view" section of `BepInEx/config/VRTRAKILL_Config.json` (close the game first):
 
 | Setting | Default | What it does |
 |---|---|---|

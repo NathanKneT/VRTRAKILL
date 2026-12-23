@@ -6,12 +6,13 @@
 #     steamapps/libraryfolders.vdf, looking for steamapps/common/ULTRAKILL/ULTRAKILL.exe. If that fails, it asks for
 #     the folder. -GameDir skips the search.
 #  2. Waits for ULTRAKILL to be closed.
-#  3. Copies every file of the zip into the game folder, except these two installer files. An existing
-#     VRTRAKILL_Config.json is kept (the mod adds new settings to it by itself).
+#  3. Copies every file of the zip into the game folder, except the installer files. Your settings are kept: the zip has no
+#     VRTRAKILL_Config.json (the mod makes it and adds new settings to it by itself).
 # It changes nothing outside the game folder and downloads nothing. -FindOnly only reports the folder it would use.
 #
 # With -Uninstall (run by "UNINSTALL VRTRAKILL.bat") it asks first, then removes the mod from the game folder:
-#  - BepInEx/plugins/VRTRAKILL (with its settings), BepInEx/VRTRAKILL_update and the mod's three files in BepInEx/patchers;
+#  - BepInEx/plugins/VRTRAKILL, BepInEx/VRTRAKILL_update, the mod's three files in BepInEx/patchers and its settings
+#    (BepInEx/config/VRTRAKILL_Config.json and its .bak files);
 #  - puts back the game's own ULTRAKILL_Data/globalgamemanagers from the patcher's backup, but only while the file is
 #    still the one the patcher wrote (a game update replaces it with a new original, which is left alone);
 #  - removes BepInEx itself and its loader files only when no other mod's plugin or patcher is left in it.
@@ -26,8 +27,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $Source = $PSScriptRoot
 $Installer = @('INSTALL VRTRAKILL.bat', 'UNINSTALL VRTRAKILL.bat', 'VRTRAKILL-install.ps1')
-# never overwritten when the game folder already has them: the player's settings
-$KeepIfPresent = @('BepInEx\plugins\VRTRAKILL\VRTRAKILL_Config.json')
+# the player's settings: where the mod keeps them, and where 2.0.5 and older did (the mod moves that file at its next start)
+$Settings = @('BepInEx\config\VRTRAKILL_Config.json', 'BepInEx\plugins\VRTRAKILL\VRTRAKILL_Config.json')
 
 function Say([string]$Text, [string]$Color = 'Gray') { Write-Host $Text -ForegroundColor $Color }
 
@@ -72,7 +73,8 @@ function Ask-GameDir {
 function Remove-Mod([string]$Dir) {
     $removed = 0
     foreach ($relative in 'BepInEx\plugins\VRTRAKILL', 'BepInEx\VRTRAKILL_update', 'BepInEx\patchers\VRPatcher.dll',
-                          'BepInEx\patchers\AssetsTools.NET.dll', 'BepInEx\patchers\classdata.tpk') {
+                          'BepInEx\patchers\AssetsTools.NET.dll', 'BepInEx\patchers\classdata.tpk',
+                          'BepInEx\config\VRTRAKILL_Config.json*') {
         $path = Join-Path $Dir $relative
         if (Test-Path $path) { Remove-Item $path -Recurse -Force; $removed++ }
     }
@@ -151,17 +153,18 @@ try {
         Read-Host | Out-Null
     }
 
-    $copied = 0; $kept = 0
+    $copied = 0
     foreach ($file in Get-ChildItem $Source -Recurse -File -Force) {
         $relative = $file.FullName.Substring($Source.TrimEnd('\').Length + 1)
-        if ($Installer -contains $relative) { continue }
+        # a settings file here comes from an older zip extracted into the same folder
+        if ($Installer -contains $relative -or $Settings -contains $relative) { continue }
         $target = Join-Path $GameDir $relative
-        if (($KeepIfPresent -contains $relative) -and (Test-Path $target)) { $kept++; continue }
         $folder = Split-Path $target -Parent
         if (-not (Test-Path $folder)) { New-Item -ItemType Directory -Force $folder | Out-Null }
         Copy-Item $file.FullName $target -Force
         $copied++
     }
+    $kept = $Settings | Where-Object { Test-Path (Join-Path $GameDir $_) }
     Say "Installed: $copied files copied into $GameDir$(if ($kept) { ", your VRTRAKILL settings kept" })." 'Green'
     if (-not (Test-Path (Join-Path $GameDir 'BepInEx\core\BepInEx.dll'))) {
         Say 'BepInEx 5 is not in the game folder, and the mod needs it: this is the mod-only zip. Use VRTRAKILL-<version>-full.zip instead.' 'Red'

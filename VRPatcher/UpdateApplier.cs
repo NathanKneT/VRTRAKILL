@@ -56,6 +56,7 @@ namespace VRPatcher
             log("Found a downloaded update: VRTRAKILL " + stagedVersion + " (installed: " + currentVersion + ").", false);
 
             string configPath = UpdateLayout.ResolveUnder(gameRoot, UpdateLayout.ConfigRelativePath);
+            if (!File.Exists(configPath)) configPath = UpdateLayout.ResolveUnder(gameRoot, UpdateLayout.OldConfigRelativePath);
             UpdateMode mode = UpdateLayout.ReadModeFromConfigText(File.Exists(configPath) ? File.ReadAllText(configPath) : null);
             if (mode != UpdateMode.Download)
             {
@@ -128,12 +129,6 @@ namespace VRPatcher
                     if (relative.EndsWith("/")) continue;
 
                     string target = UpdateLayout.ResolveUnder(gameRoot, relative);
-                    if (string.Equals(relative, UpdateLayout.ConfigRelativePath, StringComparison.OrdinalIgnoreCase) && File.Exists(target))
-                    {
-                        log("Keeping the current " + relative + ".", false);
-                        continue;
-                    }
-
                     string unpacked = UpdateLayout.ResolveUnder(extract, relative);
                     Directory.CreateDirectory(Path.GetDirectoryName(unpacked));
                     entry.ExtractToFile(unpacked, false);

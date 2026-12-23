@@ -14,7 +14,7 @@ Changing one of these settings yourself shows CUSTOM. Movement and jump speed ar
 
 ![The comfort vignette darkens the edge of the view while moving fast](images/comfort-vignette.jpg)
 
-All settings are in `BepInEx/plugins/VRTRAKILL/VRTRAKILL_Config.json`. Close the game before you edit the file. The ones players ask about most:
+All settings are in `BepInEx/config/VRTRAKILL_Config.json`. The mod makes the file at its first start, and moves a settings file from 2.0.5 or older there by itself (in a mod manager, [copy it first](../thunderstore/README.md#settings)). If it cannot read the file, it starts with the default settings and keeps yours as `VRTRAKILL_Config.json.bak` when you change a setting in the headset. Close the game before you edit the file. The ones players ask about most:
 
 | Setting | Default | What it does |
 |---|---|---|

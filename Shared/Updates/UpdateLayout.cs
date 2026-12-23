@@ -17,7 +17,9 @@ namespace VRTRAKILL.Updates
         public const string SumsName = "SHA256SUMS.txt";
         public const string SignatureName = "SHA256SUMS.txt.sig";
         public const string ReadyName = "ready.txt";
-        public const string ConfigRelativePath = "BepInEx/plugins/VRTRAKILL/VRTRAKILL_Config.json";
+        public const string ConfigRelativePath = "BepInEx/config/VRTRAKILL_Config.json";
+        // where 2.0.5 and older kept it; the plugin moves it (ConfigMaster.Locate)
+        public const string OldConfigRelativePath = "BepInEx/plugins/VRTRAKILL/VRTRAKILL_Config.json";
 
         // the zip root is the game folder; an update may only write below these folders
         private static readonly string[] AllowedPrefixes =

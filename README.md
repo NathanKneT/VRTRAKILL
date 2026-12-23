@@ -126,7 +126,7 @@ Pause the game in the headset. A **VR** column next to the pause menu changes th
 
 New to VR, or fast games make you sick? Start with the **BEGINNER** comfort preset.
 
-Every setting, the comfort presets and the config file (`BepInEx/plugins/VRTRAKILL/VRTRAKILL_Config.json`) are explained in [docs/SETTINGS.md](docs/SETTINGS.md).
+Every setting, the comfort presets and the config file (`BepInEx/config/VRTRAKILL_Config.json`) are explained in [docs/SETTINGS.md](docs/SETTINGS.md).
 
 ## Troubleshooting
 
@@ -163,7 +163,7 @@ Open an [issue](../../issues/new/choose) with the mod and game versions, your he
 
 ## Updating
 
-Double-click `INSTALL VRTRAKILL.bat` from the new zip (your settings are kept), extract the new zip over the old install, or update in your mod manager. Files from older versions can stay. If SteamVR keeps an old layout, pick the default layout again (see [Controls](#controls)).
+Double-click `INSTALL VRTRAKILL.bat` from the new zip, extract the new zip over the old install, or update in your mod manager. Your settings are kept, except when a mod manager updates from 2.0.5 or older (see [thunderstore/README.md](thunderstore/README.md#settings)). Files from older versions can stay. If SteamVR keeps an old layout, pick the default layout again (see [Controls](#controls)).
 
 Once per game start, the mod asks GitHub whether a newer VRTRAKILL release exists and shows a notice in the main menu if so. It sends one plain request with no personal data, and downloads nothing unless you set `"Auto update"` to `"Download"`; `"Off"` turns the check off. What the check sends and how a signed update is installed are in [docs/UPDATER.md](docs/UPDATER.md). The Thunderstore version has no update check at all: the mod manager updates it.
 
@@ -186,7 +186,7 @@ In one click: double-click `UNINSTALL VRTRAKILL.bat` from the release zip and an
 By hand:
 
 1. Close ULTRAKILL.
-2. If no other mods use BepInEx, delete the `BepInEx` folder and the doorstop files `winhttp.dll`, `doorstop_config.ini` and `.doorstop_version` from the game folder. If you have other BepInEx mods, keep those and delete only `BepInEx/plugins/VRTRAKILL/` and this mod's three files in `BepInEx/patchers/` (`VRPatcher.dll`, `AssetsTools.NET.dll`, `classdata.tpk`). Also delete `BepInEx/VRTRAKILL_update/` if it exists.
+2. If no other mods use BepInEx, delete the `BepInEx` folder and the doorstop files `winhttp.dll`, `doorstop_config.ini` and `.doorstop_version` from the game folder. If you have other BepInEx mods, keep those and delete only `BepInEx/plugins/VRTRAKILL/`, this mod's settings `BepInEx/config/VRTRAKILL_Config.json` and its three files in `BepInEx/patchers/` (`VRPatcher.dll`, `AssetsTools.NET.dll`, `classdata.tpk`). Also delete `BepInEx/VRTRAKILL_update/` if it exists.
 3. In Steam, right-click ULTRAKILL > Properties > Installed Files > Verify integrity of game files. This restores the original `globalgamemanagers`, which turns VR off.
 
 The other files the zip added under `ULTRAKILL_Data` can stay. Only the mod starts OpenVR, so without it they are not used. For a mod manager install, see [thunderstore/README.md](thunderstore/README.md#uninstall).

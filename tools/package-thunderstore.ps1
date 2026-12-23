@@ -118,7 +118,8 @@ Copy-Tree (Join-Path $Payload 'BepInEx\patchers') $Patchers
 Copy-Item (Join-Path $Repo 'bin\Release\CopyTo\ULTRAKILL\BepInEx\patchers\VRPatcher.dll') $Patchers
 Copy-Tree (Join-Path $Payload 'ULTRAKILL_Data') (Join-Path $Patchers 'GameData\ULTRAKILL_Data')
 
-$bad = Get-ChildItem $Work -Recurse -File -Force | Where-Object { $_.Name -like 'globalgamemanagers*' -or $_.Extension -eq '.pdb' }
+# the mod makes its settings file itself; one in the package would replace the player's
+$bad = Get-ChildItem $Work -Recurse -File -Force | Where-Object { $_.Name -like 'globalgamemanagers*' -or $_.Name -like 'VRTRAKILL_Config.json*' -or $_.Extension -eq '.pdb' }
 if ($bad) { throw "Unexpected files in $Work`: $($bad.FullName -join ', ')" }
 
 $manifest = Get-Content (Join-Path $Meta 'manifest.json') -Raw | ConvertFrom-Json

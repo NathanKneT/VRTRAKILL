@@ -6,6 +6,8 @@
 - When a game update breaks the mod, a message in the headset or on the monitor says so and where to get the new version.
 - The "VR" title above the settings in the main menu can be read: it was black on the dark menu.
 - The installer and the uninstaller say to extract the zip first when they are started from inside it. They used to close at once without a word.
+- Updates in a mod manager keep your settings: the file is now `BepInEx/config/VRTRAKILL_Config.json`. Coming from 2.0.5 or older, copy the old file there before you update, or this update still resets them. With a zip install, the mod moves the file by itself.
+- If the mod cannot read your settings file, changing a setting in the headset no longer erases it: it is kept as a `.bak`.
 
 ## 2.0.5
 

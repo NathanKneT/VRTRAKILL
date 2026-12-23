@@ -1,5 +1,4 @@
 # Copies the last Release build and the payload into the game folder, for testing.
-# Keeps an existing BepInEx/plugins/VRTRAKILL/VRTRAKILL_Config.json (your settings).
 # Usage: pwsh tools/deploy-local.ps1 [-ULTRAKILLDir <game folder>] [-Build]
 param(
     [string]$ULTRAKILLDir = $(if ($env:ULTRAKILLDir) { $env:ULTRAKILLDir } else { 'C:\Program Files (x86)\Steam\steamapps\common\ULTRAKILL' }),
@@ -19,13 +18,10 @@ if ($Build) {
 }
 
 $PluginDir = Join-Path $ULTRAKILLDir 'BepInEx\plugins\VRTRAKILL'
-$Config = Join-Path $PluginDir 'VRTRAKILL_Config.json'
-$saved = if (Test-Path $Config) { Get-Content $Config -Raw } else { $null }
 
 Copy-Item (Join-Path $Repo 'ULTRAKILL_COPYTOROOT\*') $ULTRAKILLDir -Recurse -Force
 Copy-Item (Join-Path $Repo 'VRTRAKILL.Plugin\bin\Release\VRTRAKILL.dll') $PluginDir -Force
 Copy-Item (Join-Path $Repo 'bin\VRTRAKILL.Utilities.dll') $PluginDir -Force
 Copy-Item (Join-Path $Repo 'bin\Release\CopyTo\ULTRAKILL\BepInEx\patchers\VRPatcher.dll') (Join-Path $ULTRAKILLDir 'BepInEx\patchers') -Force
 
-if ($saved) { [System.IO.File]::WriteAllText($Config, $saved) }
 Write-Host "Deployed to $ULTRAKILLDir"

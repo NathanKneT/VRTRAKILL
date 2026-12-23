@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using WindowsInput;
 using WindowsInput.Native;
 using Plugin.Systems.Input;
@@ -8,7 +9,34 @@ namespace Plugin.Prefs
 {
     public sealed class ConfigMaster
     {
-        public static string ConfigPath = $"{PluginInfo.PluginPath}\\VRTRAKILL_Config.json";
+        private static string FoundConfigPath;
+        // The config file, looked up once per game start.
+        public static string ConfigPath => FoundConfigPath ??= Locate(BepInEx.Paths.ConfigPath, PluginInfo.PluginPath);
+
+        // Returns the config file to use. Up to 2.0.5 it was next to the DLL, a folder mod managers empty at every update:
+        // a file still there is moved to BepInEx/config.
+        public static string Locate(string ConfigDir, string PluginDir)
+        {
+            string New = Path.Combine(ConfigDir, "VRTRAKILL_Config.json"), Old = Path.Combine(PluginDir, "VRTRAKILL_Config.json");
+            if (!File.Exists(Old)) return New;
+            if (File.Exists(New))
+            {
+                Vars.Log.LogWarning("Two settings files: BepInEx/config/VRTRAKILL_Config.json is used. The old VRTRAKILL_Config.json in the mod's own folder is not, you can delete it.");
+                return New;
+            }
+            try
+            {
+                Directory.CreateDirectory(ConfigDir);
+                File.Move(Old, New);
+            }
+            catch (Exception E)
+            {
+                Vars.Log.LogWarning("Unable to move VRTRAKILL_Config.json from the mod's own folder to BepInEx/config: " + E.Message + "\nUsing it where it is; the next start tries again.");
+                return Old;
+            }
+            Vars.Log.LogMessage("Your settings were moved from the mod's own folder to BepInEx/config/VRTRAKILL_Config.json.");
+            return New;
+        }
 
         // true when KLastWeapon / MLastWeapon are the "Previous Variation" key (the game has no "Last Used Weapon" key)
         public static bool LastWeaponIsPrevVariation;

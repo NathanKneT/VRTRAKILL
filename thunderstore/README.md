@@ -100,7 +100,9 @@ VR buttons are set in that SteamVR screen, not in the game's Controls menu, whic
 
 Pause the game in the headset. A VR column next to the pause menu changes the main settings at once and saves them: a comfort preset (BEGINNER, STANDARD, ULTRAKILL), the streamer view, turn mode, turn speed, UI size, comfort vignette, screen flashes, smooth or instant gravity changes, HUD on the wrist or floating, rumble strength, height offset, recenter view, punch by swing or by button, left handed (takes effect after a restart), and the cheat menu (CHEATS).
 
-All settings are in `VRTRAKILL_Config.json`, in the mod's folder under `BepInEx/plugins` in your profile. A mod update replaces this file, so note your changes before you update.
+All settings are in `BepInEx/config/VRTRAKILL_Config.json` in your profile. The mod makes the file at its first start, and mod updates keep it.
+
+Updating from 2.0.5 or older still resets your settings, one last time: the file was in the mod's own folder, which the mod manager deletes before the new version starts. To keep them, copy `VRTRAKILL_Config.json` from the mod's folder under `BepInEx/plugins` to `BepInEx/config` in your profile before you update.
 
 This version makes no network request: it does not check for updates. Your mod manager updates VRTRAKILL.
 
@@ -110,7 +112,7 @@ With `"Start in VR"` on `"Auto"` (the default), the game starts in VR when Steam
 
 ## Uninstall
 
-1. Remove VRTRAKILL in your mod manager.
+1. Remove VRTRAKILL in your mod manager. Your settings stay in `BepInEx/config/VRTRAKILL_Config.json` in the profile; delete the file if you do not want them.
 2. The mod manager does not remove the files that VRPatcher copied into the game folder. In Steam, right-click ULTRAKILL > Manage > Browse local files, then delete these from `ULTRAKILL_Data`:
    - `Managed/`: `SteamVR.dll`, `SteamVR_Actions.dll`, `Unity.XR.CoreUtils.dll`, `Unity.XR.Management.dll`, `Unity.XR.OpenVR.dll`, `UnityEngine.SpatialTracking.dll`, `UnityEngine.XR.LegacyInputHelpers.dll`, `Valve.Newtonsoft.Json.dll`
    - `Plugins/x86_64/`: `XRSDKOpenVR.dll`, `openvr_api.dll`

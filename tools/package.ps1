@@ -85,7 +85,8 @@ Copy-Tree $Mod $Full
 Copy-Tree (Join-Path $Payload 'BepInEx\config') (Join-Path $Full 'BepInEx\config')
 
 foreach ($dir in $Mod, $Full) {
-    $bad = Get-ChildItem $dir -Recurse -File -Force | Where-Object { $_.Name -like 'globalgamemanagers*' -or $_.Extension -eq '.pdb' }
+    # the mod makes its settings file itself; one in a zip would replace the player's
+    $bad = Get-ChildItem $dir -Recurse -File -Force | Where-Object { $_.Name -like 'globalgamemanagers*' -or $_.Name -like 'VRTRAKILL_Config.json*' -or $_.Extension -eq '.pdb' }
     if ($bad) { throw "Unexpected files in $dir`: $($bad.FullName -join ', ')" }
 }
 
